@@ -1,5 +1,19 @@
 [
  {
+  "codigo": "AR-0141",
+  "data": "2026-11-29",
+  "video": "/assets/reels/AR-0141.mp4",
+  "capa": "/assets/reels/AR-0141.jpg",
+  "duracao": 28.4
+ },
+ {
+  "codigo": "AR-0009",
+  "data": "2026-11-29",
+  "video": "/assets/reels/AR-0009.mp4",
+  "capa": "/assets/reels/AR-0009.jpg",
+  "duracao": 29.5
+ },
+ {
   "codigo": "AR-0145",
   "data": "2026-11-28",
   "video": "/assets/reels/AR-0145.mp4",

@@ -1,0 +1,135 @@
+{
+ "data": "2026-12-04",
+ "codigo": "AR-0160",
+ "codigo_rjweb": "1634",
+ "titulo": "Flat em condomínio, Gravatá/Sairé-PE",
+ "tipo": "Apartamento em condomínio",
+ "categoria": "urbano",
+ "cidade": "Sairé",
+ "preco": "R$ 220.000",
+ "formato": "CURIOSIDADE",
+ "gancho": "36 m² em Sairé. Quanto vale?",
+ "musica": "mixkit-113.mp3",
+ "estilo_musical": "reels-musicas",
+ "fotos_usadas": [
+  5,
+  7,
+  8,
+  0,
+  1,
+  2,
+  3,
+  4,
+  6
+ ],
+ "notas_fotos": {
+  "5": {
+   "nota": 95.8,
+   "ia": null,
+   "externa": true
+  },
+  "7": {
+   "nota": 85.4,
+   "ia": null,
+   "externa": true
+  },
+  "8": {
+   "nota": 86.5,
+   "ia": null,
+   "externa": true
+  },
+  "0": {
+   "nota": 73.2,
+   "ia": null,
+   "externa": false
+  },
+  "1": {
+   "nota": 78.3,
+   "ia": null,
+   "externa": false
+  },
+  "2": {
+   "nota": 72.7,
+   "ia": null,
+   "externa": false
+  },
+  "3": {
+   "nota": 74.9,
+   "ia": null,
+   "externa": false
+  },
+  "4": {
+   "nota": 68.0,
+   "ia": null,
+   "externa": false
+  },
+  "6": {
+   "nota": 73.6,
+   "ia": null,
+   "externa": false
+  }
+ },
+ "reel": {
+  "duracao": 28.35,
+  "resolucao": [
+   1080,
+   1920
+  ],
+  "audio": true,
+  "tamanho_mb": 15.02
+ },
+ "stories": [
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.91
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 3.41
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.38
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.26
+  }
+ ],
+ "arquivos": {
+  "reel": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/reel.mp4",
+  "capa": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/capa.jpg",
+  "stories": [
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/story1.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/story2.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/story3.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/story4.mp4"
+  ],
+  "legenda": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-04_AR-0160/legenda.txt"
+ },
+ "problemas": [],
+ "avisos": [
+  "Imóvel só com fotos antigas: 9 foto(s) com faixa verde usadas JÁ CORTADAS (faixa e equipe removidas automaticamente): [5, 7, 8, 0, 1, 2, 3, 4, 6]"
+ ],
+ "aprovado_qc": true
+}

@@ -29,5 +29,11 @@ jobs:
           git add assets/stories
           if git diff --cached --quiet; then echo "Nenhuma arte nova."; exit 0; fi
           git -c user.name="Angelo Rabêlo" -c user.email=angelorabelo.corretor21@gmail.com commit -qm "Stories de imóveis novos (automático)"
-          git pull -q --rebase origin main && git push -q origin main
+          # Outra rotina (ex.: catalogo-meta) pode publicar no mesmo segundo: tenta de novo até 5 vezes.
+          OK=0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin main; then OK=1; break; fi
+            git rebase --abort 2>/dev/null; echo "Envio recusado (tentativa $i); tentando de novo..."; sleep $((i * 10))
+          done
+          [ "$OK" = 1 ] || { echo "::error::Não consegui publicar as artes depois de 5 tentativas."; exit 1; }
           echo "::notice::$(head -1 resultado.txt)"

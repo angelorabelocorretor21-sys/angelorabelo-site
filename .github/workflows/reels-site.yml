@@ -41,7 +41,8 @@ jobs:
           for d in saida-reels/saida saida-reels/saida2; do [ -d "$d" ] && ARGS+=(--pasta "$d"); done
           [ -n "$EXTRAS" ] && ARGS+=(--extra "$EXTRAS")
           [ "$MIGRAR" = "sim" ] && ARGS+=(--migrar)
-          python3 ferramentas/reels/site_videos.py "${ARGS[@]}" | tee resultado.txt
+          set -o pipefail
+          python3 -u ferramentas/reels/site_videos.py "${ARGS[@]}" | tee resultado.txt
       - name: Publicar no site
         run: |
           git add -A assets/reels

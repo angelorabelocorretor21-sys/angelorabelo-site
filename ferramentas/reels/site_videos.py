@@ -5,11 +5,17 @@ Para cada vídeo recebido: comprime para 720x1280 (H.264, ~2-4 MB), tira uma cap
 e atualiza assets/reels/reels.json — a lista que o site lê (assets/reels.js).
 Um vídeo por imóvel: um Reel novo do mesmo código substitui o anterior.
 
+Vídeos no Cloudinary: com a variável CLOUDINARY_URL (cloudinary://chave:segredo@nuvem, guardada
+como secret do GitHub), o MP4 vai para o Cloudinary (pasta reels/) e só a capa JPG fica no site.
+Assim os vídeos não entram em cada publicação da Vercel. Sem a variável, tudo continua como antes.
+--migrar envia para o Cloudinary os MP4 que ainda estão em assets/reels/ e tira-os do site.
+
 Uso:
   site_videos.py --pasta <dir com reel.mp4 e resultado.json> [--pasta ...]
   site_videos.py --extra "AR-0060 2026-09-25 https://.../reel.mp4" [--extra ...]
+  site_videos.py --migrar
 """
-import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request, uuid
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DESTINO = os.path.join(RAIZ, "assets", "reels")
@@ -32,6 +38,83 @@ def run(cmd):
     if r.returncode != 0:
         raise RuntimeError(" ".join(cmd[:3]) + ": " + r.stderr[-400:])
     return r.stdout
+
+
+def nuvem():
+    """(nuvem, chave, segredo) de CLOUDINARY_URL, ou None se não estiver configurado."""
+    u = urllib.parse.urlparse(os.environ.get("CLOUDINARY_URL", "").strip())
+    if u.scheme != "cloudinary" or not (u.hostname and u.username and u.password):
+        return None
+    return u.hostname, urllib.parse.unquote(u.username), urllib.parse.unquote(u.password)
+
+
+def _assinar(params, segredo):
+    base = "&".join(f"{k}={params[k]}" for k in sorted(params))
+    return hashlib.sha1((base + segredo).encode()).hexdigest()
+
+
+def _post(url, campos, arquivo=None):
+    fronteira = uuid.uuid4().hex
+    partes = []
+    for k, v in campos.items():
+        partes.append(f'--{fronteira}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    if arquivo:
+        with open(arquivo, "rb") as f:
+            dados = f.read()
+        partes.append((f'--{fronteira}\r\nContent-Disposition: form-data; name="file"; filename="{os.path.basename(arquivo)}"\r\n'
+                       'Content-Type: video/mp4\r\n\r\n').encode() + dados + b"\r\n")
+    corpo = b"".join(partes) + f"--{fronteira}--\r\n".encode()
+    req = urllib.request.Request(url, data=corpo, headers={"Content-Type": f"multipart/form-data; boundary={fronteira}"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(r.read().decode())
+
+
+def enviar_cloudinary(mp4, codigo):
+    """Envia o MP4 para o Cloudinary (reels/AR-XXXX) e devolve o link https, ou None."""
+    cfg = nuvem()
+    if not cfg:
+        return None
+    nome, chave, segredo = cfg
+    params = {"public_id": f"reels/{codigo}", "overwrite": "true", "invalidate": "true",
+              "timestamp": str(int(time.time()))}
+    campos = dict(params, api_key=chave, signature=_assinar(params, segredo))
+    for tentativa in (1, 2, 3):
+        try:
+            r = _post(f"https://api.cloudinary.com/v1_1/{nome}/video/upload", campos, mp4)
+            url = r.get("secure_url", "")
+            if url.startswith("https://"):
+                return url
+            print(f"{codigo}: Cloudinary não devolveu o link ({str(r)[:200]})")
+        except Exception as e:
+            print(f"{codigo}: envio ao Cloudinary falhou (tentativa {tentativa}): {e}")
+        time.sleep(5 * tentativa)
+    return None
+
+
+def apagar_cloudinary(codigo):
+    cfg = nuvem()
+    if not cfg:
+        return
+    nome, chave, segredo = cfg
+    params = {"public_id": f"reels/{codigo}", "invalidate": "true", "timestamp": str(int(time.time()))}
+    try:
+        _post(f"https://api.cloudinary.com/v1_1/{nome}/video/destroy",
+              dict(params, api_key=chave, signature=_assinar(params, segredo)))
+    except Exception as e:
+        print(f"{codigo}: não consegui apagar do Cloudinary: {e}")
+
+
+def para_nuvem(item):
+    """Se o vídeo do item ainda está no site, manda para o Cloudinary e apaga o MP4 local."""
+    mp4 = os.path.join(DESTINO, item["codigo"] + ".mp4")
+    if not item.get("video", "").startswith("/assets/reels/") or not os.path.exists(mp4):
+        return False
+    url = enviar_cloudinary(mp4, item["codigo"])
+    if not url:
+        return False
+    item["video"] = url
+    os.remove(mp4)
+    return True
 
 
 def converter(origem, codigo):
@@ -60,9 +143,11 @@ def adicionar(lista, codigo, data, origem):
         return False
     dur, tam = converter(origem, codigo)
     lista[:] = [x for x in lista if x["codigo"] != codigo]
-    lista.append({"codigo": codigo, "data": data, "video": f"/assets/reels/{codigo}.mp4",
-                  "capa": f"/assets/reels/{codigo}.jpg", "duracao": dur})
-    print(f"{codigo}: Reel de {data} adicionado ({dur}s, {tam/1e6:.1f} MB)")
+    item = {"codigo": codigo, "data": data, "video": f"/assets/reels/{codigo}.mp4",
+            "capa": f"/assets/reels/{codigo}.jpg", "duracao": dur}
+    onde = "no Cloudinary" if para_nuvem(item) else "no site"
+    lista.append(item)
+    print(f"{codigo}: Reel de {data} adicionado ({dur}s, {tam/1e6:.1f} MB, vídeo {onde})")
     return True
 
 
@@ -70,9 +155,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pasta", action="append", default=[])
     ap.add_argument("--extra", action="append", default=[])
+    ap.add_argument("--migrar", action="store_true", help="envia ao Cloudinary os MP4 que ainda estão no site")
     a = ap.parse_args()
     lista = ler_lista()
     mudou = False
+    if a.migrar:
+        if not nuvem():
+            print("::error::CLOUDINARY_URL não está configurado; nada foi migrado.")
+            return 1
+        feitos = 0
+        for item in lista:
+            if para_nuvem(item):
+                feitos += 1
+                print(f"{item['codigo']}: vídeo migrado para o Cloudinary")
+        restantes = sum(1 for x in lista if x.get("video", "").startswith("/assets/reels/"))
+        print(f"Migração: {feitos} vídeos enviados, {restantes} ainda no site")
+        mudou |= feitos > 0
     for p in a.pasta:
         try:
             r = json.load(open(os.path.join(p, "resultado.json")))
@@ -102,6 +200,8 @@ def main():
                 print(f"{codigo}: falhou ({e})")
     lista.sort(key=lambda x: (x["data"], x["codigo"]), reverse=True)
     for velho in lista[MAXIMO:]:
+        if not velho.get("video", "").startswith("/"):
+            apagar_cloudinary(velho["codigo"])
         for ext in (".mp4", ".jpg"):
             try:
                 os.remove(os.path.join(DESTINO, velho["codigo"] + ext))

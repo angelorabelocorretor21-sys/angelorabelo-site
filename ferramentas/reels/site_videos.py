@@ -15,7 +15,7 @@ Uso:
   site_videos.py --extra "AR-0060 2026-09-25 https://.../reel.mp4" [--extra ...]
   site_videos.py --migrar
 """
-import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request, uuid
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, uuid
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DESTINO = os.path.join(RAIZ, "assets", "reels")
@@ -65,8 +65,20 @@ def _post(url, campos, arquivo=None):
                        'Content-Type: video/mp4\r\n\r\n').encode() + dados + b"\r\n")
     corpo = b"".join(partes) + f"--{fronteira}--\r\n".encode()
     req = urllib.request.Request(url, data=corpo, headers={"Content-Type": f"multipart/form-data; boundary={fronteira}"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read().decode()).get("error", {}).get("message", "")
+        except Exception:
+            msg = ""
+        msg = re.sub(r"\d{6,}", "***", msg)  # não mostra números da chave no log
+        raise Recusado(f"HTTP {e.code}: {msg or e.reason}") if e.code in (400, 401, 403) else e
+
+
+class Recusado(Exception):
+    """O Cloudinary recusou o pedido (chave ou assinatura erradas); tentar de novo não adianta."""
 
 
 def enviar_cloudinary(mp4, codigo):
@@ -85,6 +97,8 @@ def enviar_cloudinary(mp4, codigo):
             if url.startswith("https://"):
                 return url
             print(f"{codigo}: Cloudinary não devolveu o link ({str(r)[:200]})")
+        except Recusado:
+            raise
         except Exception as e:
             print(f"{codigo}: envio ao Cloudinary falhou (tentativa {tentativa}): {e}")
         time.sleep(5 * tentativa)
@@ -109,7 +123,11 @@ def para_nuvem(item):
     mp4 = os.path.join(DESTINO, item["codigo"] + ".mp4")
     if not item.get("video", "").startswith("/assets/reels/") or not os.path.exists(mp4):
         return False
-    url = enviar_cloudinary(mp4, item["codigo"])
+    try:
+        url = enviar_cloudinary(mp4, item["codigo"])
+    except Recusado as e:
+        print(f"{item['codigo']}: o Cloudinary recusou o envio ({e}); o vídeo continua no site")
+        return False
     if not url:
         return False
     item["video"] = url
@@ -165,9 +183,23 @@ def main():
             return 1
         feitos = 0
         for item in lista:
-            if para_nuvem(item):
-                feitos += 1
-                print(f"{item['codigo']}: vídeo migrado para o Cloudinary")
+            mp4 = os.path.join(DESTINO, item["codigo"] + ".mp4")
+            if not item.get("video", "").startswith("/assets/reels/") or not os.path.exists(mp4):
+                continue
+            try:
+                url = enviar_cloudinary(mp4, item["codigo"])
+            except Recusado as e:
+                print(f"::error::O Cloudinary recusou a chave ({e}). Confira o valor do CLOUDINARY_URL; nada foi migrado.")
+                return 1
+            if not url:
+                if feitos == 0:
+                    print("::error::O primeiro vídeo não subiu para o Cloudinary; parei sem mudar o site.")
+                    return 1
+                continue
+            item["video"] = url
+            os.remove(mp4)
+            feitos += 1
+            print(f"{item['codigo']}: vídeo migrado para o Cloudinary", flush=True)
         restantes = sum(1 for x in lista if x.get("video", "").startswith("/assets/reels/"))
         print(f"Migração: {feitos} vídeos enviados, {restantes} ainda no site")
         mudou |= feitos > 0

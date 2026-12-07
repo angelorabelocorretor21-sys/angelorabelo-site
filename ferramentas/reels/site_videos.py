@@ -40,12 +40,43 @@ def run(cmd):
     return r.stdout
 
 
+def _valor_chave():
+    """CLOUDINARY_URL limpo: sem espaços, aspas ou 'CLOUDINARY_URL=' colado na frente."""
+    v = re.sub(r"\s+", "", os.environ.get("CLOUDINARY_URL", "")).strip("\"'")
+    if v.upper().startswith("CLOUDINARY_URL="):
+        v = v[len("CLOUDINARY_URL="):].strip("\"'")
+    return v
+
+
 def nuvem():
     """(nuvem, chave, segredo) de CLOUDINARY_URL, ou None se não estiver configurado."""
-    u = urllib.parse.urlparse(os.environ.get("CLOUDINARY_URL", "").strip())
-    if u.scheme != "cloudinary" or not (u.hostname and u.username and u.password):
+    u = urllib.parse.urlparse(_valor_chave())
+    if u.scheme.lower() != "cloudinary" or not (u.hostname and u.username and u.password):
         return None
     return u.hostname, urllib.parse.unquote(u.username), urllib.parse.unquote(u.password)
+
+
+def o_que_falta():
+    """Diz qual parte da chave falta, sem mostrar nenhum valor."""
+    v = _valor_chave()
+    if not v:
+        return "a chave está vazia"
+    if not v.lower().startswith("cloudinary://"):
+        return "falta o começo cloudinary://"
+    resto = v[len("cloudinary://"):]
+    if "@" not in resto:
+        return "falta o @ e o nome da nuvem no final"
+    credenciais, nome = resto.rsplit("@", 1)
+    if not nome:
+        return "falta o nome da nuvem depois do @"
+    if ":" not in credenciais:
+        return "falta o dois-pontos entre a chave e o segredo"
+    chave, segredo = credenciais.split(":", 1)
+    if not chave:
+        return "falta a Chave da API (antes do dois-pontos)"
+    if not segredo:
+        return "falta o Segredo da API (depois do dois-pontos)"
+    return f"o formato não foi reconhecido ({len(v)} caracteres)"
 
 
 def _assinar(params, segredo):
@@ -179,7 +210,7 @@ def main():
     mudou = False
     if a.migrar:
         if not nuvem():
-            print("::error::CLOUDINARY_URL não está configurado; nada foi migrado.")
+            print(f"::error::A chave CLOUDINARY_URL está incompleta: {o_que_falta()}. Nada foi migrado.")
             return 1
         feitos = 0
         for item in lista:

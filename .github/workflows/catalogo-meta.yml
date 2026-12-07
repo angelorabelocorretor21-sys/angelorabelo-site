@@ -31,5 +31,11 @@ jobs:
           git add catalogo
           if git diff --cached --quiet; then echo "Catálogo sem mudanças."; exit 0; fi
           git -c user.name="Angelo Rabêlo" -c user.email=angelorabelo.corretor21@gmail.com commit -qm "Catálogo Meta/WhatsApp atualizado (automático)"
-          git pull -q --rebase origin main && git push -q origin main
+          # Outra rotina (ex.: stories-imoveis) pode publicar no mesmo segundo: tenta de novo até 5 vezes.
+          OK=0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin main; then OK=1; break; fi
+            git rebase --abort 2>/dev/null; echo "Envio recusado (tentativa $i); tentando de novo..."; sleep $((i * 10))
+          done
+          [ "$OK" = 1 ] || { echo "::error::Não consegui publicar o catálogo depois de 5 tentativas."; exit 1; }
           echo "::notice::$(tr '\n' ' ' < resultado.txt)"

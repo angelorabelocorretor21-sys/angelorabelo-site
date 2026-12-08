@@ -47,6 +47,9 @@ jobs:
         run: |
           git add -A assets/reels
           if git diff --cached --quiet; then echo "Nenhum vídeo novo."; exit 0; fi
-          git -c user.name="Angelo Rabêlo" -c user.email=angelorabelo.corretor21@gmail.com commit -qm "Vídeos dos Reels no site (automático)"
+          # A identidade vale também para o "pull --rebase" abaixo, que recria o commit quando outra rotina publicou antes.
+          git config user.name "Angelo Rabêlo"
+          git config user.email angelorabelo.corretor21@gmail.com
+          git commit -qm "Vídeos dos Reels no site (automático)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
           echo "::notice::$(tail -1 resultado.txt)"

@@ -28,7 +28,10 @@ jobs:
         run: |
           git add assets/stories
           if git diff --cached --quiet; then echo "Nenhuma arte nova."; exit 0; fi
-          git -c user.name="Angelo Rabêlo" -c user.email=angelorabelo.corretor21@gmail.com commit -qm "Stories de imóveis novos (automático)"
+          # A identidade vale também para o "pull --rebase" abaixo, que recria o commit quando outra rotina publicou antes.
+          git config user.name "Angelo Rabêlo"
+          git config user.email angelorabelo.corretor21@gmail.com
+          git commit -qm "Stories de imóveis novos (automático)"
           # Outra rotina (ex.: catalogo-meta) pode publicar no mesmo segundo: tenta de novo até 5 vezes.
           OK=0
           for i in 1 2 3 4 5; do

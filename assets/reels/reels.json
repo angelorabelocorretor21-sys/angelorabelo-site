@@ -1,5 +1,19 @@
 [
  {
+  "codigo": "AR-0133",
+  "data": "2026-12-19",
+  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1797743813/reels/AR-0133.mp4",
+  "capa": "/assets/reels/AR-0133.jpg",
+  "duracao": 29.0
+ },
+ {
+  "codigo": "AR-0031",
+  "data": "2026-12-19",
+  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1797743827/reels/AR-0031.mp4",
+  "capa": "/assets/reels/AR-0031.jpg",
+  "duracao": 26.4
+ },
+ {
   "codigo": "AR-0134",
   "data": "2026-12-18",
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1797658058/reels/AR-0134.mp4",
@@ -609,13 +623,6 @@
   "duracao": 30.7
  },
  {
-  "codigo": "AR-0031",
-  "data": "2026-10-24",
-  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661603/reels/AR-0031.mp4",
-  "capa": "/assets/reels/AR-0031.jpg",
-  "duracao": 28.8
- },
- {
   "codigo": "AR-0081",
   "data": "2026-10-23",
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661605/reels/AR-0081.mp4",
@@ -817,13 +824,6 @@
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661658/reels/AR-0047.mp4",
   "capa": "/assets/reels/AR-0047.jpg",
   "duracao": 29.8
- },
- {
-  "codigo": "AR-0133",
-  "data": "2026-10-05",
-  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661660/reels/AR-0133.mp4",
-  "capa": "/assets/reels/AR-0133.jpg",
-  "duracao": 31.0
  },
  {
   "codigo": "AR-0090",

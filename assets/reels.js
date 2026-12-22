@@ -32,7 +32,7 @@
     ".rv-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}" +
     ".rv-btn{display:inline-block;padding:11px 20px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid #cfc6b2}" +
     ".rv-btn.g{background:#117a4a;border-color:#117a4a;color:#fff}.rv-btn.o{background:transparent;color:#efeae0}" +
-    ".rv-badge{position:absolute;top:12px;right:12px;z-index:3;background:#8e1f2e;color:#fff;font-size:14px;font-weight:600;line-height:1;padding:8px 11px;border-radius:4px}" +
+    ".rv-badge{position:absolute;bottom:12px;left:12px;z-index:3;background:#8e1f2e;color:#fff;font-size:14px;font-weight:600;line-height:1;padding:8px 11px;border-radius:4px}" +
     ".rv-lbbtn{width:100%;margin:0 0 10px;background:transparent;border:1.5px solid #1a2a1d;color:#1a2a1d;min-height:52px;font-weight:600;border-radius:6px;font-family:inherit;font-size:14px;cursor:pointer}" +
     ".rv-lbbtn:hover{background:#1a2a1d;color:#fff}" +
     ".rv-ficha{margin:0 0 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#1a2a1d;border-radius:12px;padding:16px}" +

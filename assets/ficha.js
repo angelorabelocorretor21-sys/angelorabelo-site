@@ -40,8 +40,10 @@
   function vai(n) { k = (n + fotos.length) % fotos.length; lb.querySelector("img").src = fotos[k].src; lb.querySelector("img").alt = fotos[k].alt; lb.querySelector("span").textContent = (k + 1) + " de " + fotos.length; }
   function abre(n) { foco = document.activeElement; vai(n); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".fx-x").focus(); }
   function fecha() { lb.classList.remove("open"); document.body.style.overflow = ""; if (foco) foco.focus(); }
-  function tira(f) { var p = fotos.indexOf(f); if (p > -1 && !f.classList.contains("capa")) { fotos.splice(p, 1); f.remove(); } }
+  function tira(f) { var p = fotos.indexOf(f); if (p > -1 && !f.classList.contains("capa")) { fotos.splice(p, 1); f.parentNode.remove(); } }
+  if (window.marcaNaFoto) marcaNaFoto(lb, lb.querySelector("img"));
   fotos.slice().forEach(function (f) {
+    var q = document.createElement("span"); q.className = "mk-f"; f.parentNode.insertBefore(q, f); q.appendChild(f);
     f.classList.add("abre"); f.tabIndex = 0; f.setAttribute("role", "button");
     f.addEventListener("click", function () { abre(fotos.indexOf(f)); });
     f.addEventListener("keydown", function (e) { if (e.key === "Enter") abre(fotos.indexOf(f)); });

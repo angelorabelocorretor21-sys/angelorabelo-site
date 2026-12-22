@@ -76,3 +76,9 @@ html body>.wrap .lead-box{margin:28px 0}
 /* corta a faixa de telefones gravada no rodapé das fotos do cadastro */
 html body.fx-faixa>.wrap .capa,html body.fx-faixa>.wrap .galeria img{object-fit:cover;object-position:50% 0}
 html body.fx-faixa>.wrap .galeria img,html body.fx-faixa>.wrap .capa,html body.fx-faixa .fx-lb img{clip-path:inset(0 0 6.2% 0)}
+
+/* Marca d'água do Angelo: clara, no canto superior direito de toda foto de imóvel (home e fichas). */
+.card .img::after,.mk-f::after{content:"";position:absolute;top:10px;right:10px;width:44%;max-width:250px;aspect-ratio:1392/352;background:url(/assets/site/marca-dagua.webp) center/contain no-repeat;pointer-events:none;z-index:2}
+.mk-f{position:relative;display:block}
+.galeria .mk-f::after{top:6px;right:6px;width:56%}
+.mk{position:absolute;pointer-events:none;height:auto!important;max-width:none!important;max-height:none!important;clip-path:none!important;border-radius:0!important}

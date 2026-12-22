@@ -136,6 +136,27 @@
   document.head.appendChild(s);
 })();
 
+/* Marca d'água na foto ampliada: acompanha o canto superior direito da foto, seja qual for o formato dela. */
+window.marcaNaFoto = function (caixa, foto) {
+  var m = document.createElement("img");
+  m.className = "mk"; m.alt = ""; m.src = "/assets/site/marca-dagua.webp"; m.hidden = true;
+  caixa.appendChild(m);
+  function poe() {
+    var f = foto.getBoundingClientRect(), c = caixa.getBoundingClientRect();
+    if (!foto.naturalWidth || !f.width) { m.hidden = true; return; }
+    var l = Math.min(f.width * .4, 300), dir = c.right - f.right + 12, topo = f.top - c.top + 12;
+    var x = caixa.querySelector(".fx-x") || document.querySelector(".lb.open .lbclose");
+    if (x) { /* não fica embaixo do botão de fechar */
+      var b = x.getBoundingClientRect(), dl = f.right - 12, dt = f.top + 12;
+      if (b.left < dl && b.right > dl - l && b.top < dt + l / 4 && b.bottom > dt) dir = c.right - b.left + 10;
+    }
+    m.style.width = l + "px"; m.style.right = dir + "px"; m.style.top = topo + "px"; m.hidden = false;
+  }
+  foto.addEventListener("load", poe); addEventListener("resize", poe);
+  new MutationObserver(function () { if (!foto.complete) m.hidden = true; else poe(); }).observe(foto, { attributes: true, attributeFilter: ["src"] });
+};
+(function () { var c = document.querySelector(".lbw"), f = document.getElementById("lb-photo"); if (c && f) marcaNaFoto(c, f); })();
+
 /* Melhorias das fichas /imovel/AR-XXXX/ — topo, galeria ampliável e barra de contato no celular. */
 (function () {
   if (!/\/imovel\/AR-/i.test(location.pathname)) return;

@@ -72,3 +72,7 @@ html body>.wrap .lead-box{margin:28px 0}
   .fx-bar a{background:#117a4a;color:#fff;font-weight:600;text-decoration:none;border-radius:6px;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;white-space:nowrap}
   .rs-com-barra .fx-bar{display:none}
 }
+
+/* corta a faixa de telefones gravada no rodapé das fotos do cadastro */
+html body.fx-faixa>.wrap .capa,html body.fx-faixa>.wrap .galeria img{object-fit:cover;object-position:50% 0}
+html body.fx-faixa>.wrap .galeria img,html body.fx-faixa>.wrap .capa,html body.fx-faixa .fx-lb img{clip-path:inset(0 0 6.2% 0)}

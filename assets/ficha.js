@@ -27,6 +27,10 @@
     bar.appendChild(b); bar.appendChild(a); document.body.appendChild(bar);
   }
 
+  /* fotos do cadastro de AR-0125 em diante trazem uma faixa de telefones no rodapé */
+  var cod = location.pathname.match(/AR-(\d+)/i);
+  if (cod && +cod[1] >= 125) document.body.classList.add("fx-faixa");
+
   var fotos = [].slice.call(wrap.querySelectorAll("img.capa,.galeria img")), k = 0, foco, x0 = null;
   if (!fotos.length) return;
   var lb = document.createElement("div");

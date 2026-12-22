@@ -17,6 +17,8 @@ import html, json, os, re, subprocess, sys, tempfile
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = os.path.join(RAIZ, "assets", "stories")
 CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from faixa import sem_faixa
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
 
 
@@ -85,7 +87,7 @@ def capa_local(i, tmp=None):
             from PIL import Image
             dados = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 RabeloStories/1.0"}), timeout=30).read()
             dst = os.path.join(tmp or tempfile.gettempdir(), i["codigoAR"] + "_capa.jpg")
-            Image.open(io.BytesIO(dados)).convert("RGB").save(dst, "JPEG", quality=92)
+            sem_faixa(Image.open(io.BytesIO(dados)).convert("RGB")).save(dst, "JPEG", quality=92)
             return dst
         except Exception:
             continue

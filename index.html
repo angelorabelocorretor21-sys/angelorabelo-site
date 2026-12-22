@@ -115,6 +115,9 @@ button,input,select{font:inherit;color:inherit}
 .card .img{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--areia)}
 .card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .img img:not(.reserva){transform:scale(1.035)}
+/* faixa de telefones gravada no rodapé das fotos do cadastro (AR-0125 em diante) */
+.card .img.fx img:not(.reserva){height:107%;object-position:50% 100%;transform-origin:50% 0}
+.lbw.fx img{clip-path:inset(0 0 6.2% 0)}
 .card .img img.reserva{object-position:50% 15%;transform:scale(1.37)}
 .tag{position:absolute;left:12px;top:12px;background:#fff;color:var(--verde);font-weight:600;font-size:14px;line-height:1;padding:8px 11px;border-radius:4px}
 .pcount{position:absolute;right:12px;bottom:12px;background:rgba(15,26,18,.8);color:#fff;font-size:14px;line-height:1;padding:8px 11px;border-radius:4px}
@@ -185,6 +188,7 @@ footer h3{font-size:17px;letter-spacing:0;margin-bottom:10px;color:#fff}
 /* Visualizador */
 .lb{position:fixed;inset:0;background:#0f1a12;z-index:300;display:none;grid-template-columns:minmax(0,1fr) 400px}
 .lb.open{display:grid}
+.depo{background:var(--verde);color:#fff;padding:72px 0}.depo figure{margin-block:0}.depo blockquote{margin:0;max-width:30ch;font:600 clamp(25px,3.2vw,40px)/1.2 var(--tit);letter-spacing:-.01em;max-width:34ch}.depo figcaption{margin-top:22px;color:#d5ded6}
 .lbw{position:relative;display:grid;place-items:center;height:100dvh;padding:20px}
 .lbw img{max-width:100%;max-height:calc(100dvh - 40px);object-fit:contain;border-radius:4px}
 .lbn{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--verde);font-size:28px;line-height:1;cursor:pointer}
@@ -324,6 +328,13 @@ footer h3{font-size:17px;letter-spacing:0;margin-bottom:10px;color:#fff}
   </div>
 </section>
 
+<section class="depo" aria-label="Depoimento de cliente">
+  <figure class="wrap">
+    <blockquote>“Contratei o Angelo para avaliar uma fazenda em inventário. O laudo foi tão bem fundamentado que encerrou a discussão entre as partes. Técnico e imparcial.”</blockquote>
+    <figcaption>Dr. Fernando M., advogado, Recife/PE</figcaption>
+  </figure>
+</section>
+
 <section class="sec livros" id="livros">
   <div class="wrap">
     <h2>Dois guias para negociar melhor</h2>
@@ -418,6 +429,7 @@ function descricao(i){
 }
 
 /* ---- Fotos: versão leve, depois a original e, se o servidor falhar, a do catálogo ---- */
+const comFaixa=i=>+String(i.codigoAR).slice(3)>=125&&!CAPAS_LOCAIS.has(i.codigoAR);
 const reserva=i=>'/catalogo/img/'+i.codigoAR+'.jpg';
 const capaDe=i=>CAPAS_LOCAIS.has(i.codigoAR)?'/assets/mini/'+i.codigoAR+'.webp':((i.fotos&&i.fotos[0])||i.foto||reserva(i));
 function semFoto(el,cod){ if(el.dataset.r){el.style.visibility='hidden';return;} el.dataset.r=1; el.classList.add('reserva'); el.src='/catalogo/img/'+cod+'.jpg'; }
@@ -425,7 +437,7 @@ function semFoto(el,cod){ if(el.dataset.r){el.style.visibility='hidden';return;}
 function cardHTML(i){
   const n=(i.fotos&&i.fotos.length)||1;
   return '<article class="card" onclick="openLB(\''+esc(i.codigo)+'\')">'+
-    '<div class="img"><img src="'+esc(capaDe(i))+'" alt="'+esc(titulo(i))+'" loading="lazy" width="760" height="507" onerror="semFoto(this,\''+esc(i.codigoAR)+'\')"><span class="tag">'+esc(i.tipo||'Imóvel')+(/Aluguel/.test(i.finalidade)?(/Venda/.test(i.finalidade)?', venda ou aluguel':', aluguel'):'')+'</span>'+(n>1?'<span class="pcount">'+n+' fotos</span>':'')+'</div>'+
+    '<div class="img'+(comFaixa(i)?' fx':'')+'"><img src="'+esc(capaDe(i))+'" alt="'+esc(titulo(i))+'" loading="lazy" width="760" height="507" onerror="semFoto(this,\''+esc(i.codigoAR)+'\')"><span class="tag">'+esc(i.tipo||'Imóvel')+(/Aluguel/.test(i.finalidade)?(/Venda/.test(i.finalidade)?', venda ou aluguel':', aluguel'):'')+'</span>'+(n>1?'<span class="pcount">'+n+' fotos</span>':'')+'</div>'+
     '<div class="preco">'+precoTxt(i)+'</div>'+
     '<h3><a href="/imovel/'+esc(i.codigoAR)+'/" onclick="event.stopPropagation()">'+esc(titulo(i))+'</a></h3>'+
     '<div class="loc">'+esc(local(i))+' · Cód. '+esc(i.codigoAR)+'</div>'+
@@ -498,6 +510,7 @@ function openLB(codigo){
   paintLB(); document.querySelector('.lbclose').focus();
 }
 function paintLB(){
+  $('lb').querySelector('.lbw').classList.toggle('fx',+String(_lb.imovel.codigoAR).slice(3)>=125);
   const f=$('lb-photo'); f.onerror=()=>{ f.onerror=null; f.src=CAPAS_LOCAIS.has(_lb.imovel.codigoAR)?'/assets/imoveis/'+_lb.imovel.codigoAR+'.jpg':reserva(_lb.imovel); };
   f.src=_lb.list[_lb.idx]||reserva(_lb.imovel); f.alt=titulo(_lb.imovel)+', foto '+(_lb.idx+1);
   $('lb-count').textContent=(_lb.idx+1)+' de '+(_lb.list.length||1);

@@ -18,6 +18,8 @@ SITE = os.path.dirname(os.path.dirname(AQUI))
 IMG = os.path.join(SITE, "catalogo", "img")
 BASE = "https://www.angelorabeloimoveis.com.br"
 FORA = {"AR-0034", "AR-0108", "AR-0096"}
+sys.path.insert(0, os.path.dirname(AQUI))
+from faixa import sem_faixa
 CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -57,6 +59,7 @@ def specs(x):
 def assinatura(x):
     campos = [x.get(k) for k in ("titulo", "tipo", "cidade", "bairro", "venda", "aluguel", "diaria",
                                  "quartos", "suites", "vagas", "areaUtil", "areaTotal", "foto")]
+    if int(x["codigoAR"][3:]) >= 125: campos.append("sem-faixa")  # refaz as artes que saíram com a faixa de telefones
     return hashlib.md5(json.dumps(campos, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
 
 
@@ -77,7 +80,7 @@ def capa(x, tmp):
                 continue
     if src is None:
         return None
-    im = src.convert("RGB")
+    im = sem_faixa(src.convert("RGB"))
     g = im.convert("L")
     w, h = g.size
     px = g.load()

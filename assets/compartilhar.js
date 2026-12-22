@@ -127,27 +127,28 @@
   /* ---------- interface ---------- */
   var CSS =
     '.rs-acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}' +
-    '.rs-b{font:500 13px/1 Jost,-apple-system,sans-serif;letter-spacing:.02em;border-radius:4px;padding:10px 14px;cursor:pointer;border:1px solid #9c7622;background:transparent;color:#7a5c19;display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:40px;transition:.2s}' +
-    '.rs-b:hover{background:#9c7622;color:#fff}' +
+    '.rs-b{font:500 13px/1 Figtree,-apple-system,sans-serif;letter-spacing:.02em;border-radius:4px;padding:10px 14px;cursor:pointer;border:1px solid #1a2a1d;background:transparent;color:#1a2a1d;display:inline-flex;align-items:center;gap:6px;text-decoration:none;min-height:40px;transition:.2s}' +
+    '.rs-b:hover{background:#1a2a1d;color:#fff}' +
     '.rs-b.rs-env{background:#117a4a;border-color:#117a4a;color:#fff}' +
+    '.card .rs-acoes{gap:22px}.card .rs-b,.card .rs-b.rs-env{background:none;border:0;padding:0;color:#1a2a1d;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;border-radius:0}.card .rs-b:hover,.card .rs-b.rs-env:hover,.card .rs-b.rs-on{background:none;color:#8e1f2e}' +
     '.rs-b.rs-env:hover{background:#0d6139;border-color:#0d6139}' +
-    '.rs-b.rs-on{background:#9c7622;color:#fff}' +
-    '.rs-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:310;background:#2c2620;color:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;font:400 14px/1.2 Jost,-apple-system,sans-serif;transition:transform .3s;max-width:calc(100vw - 24px)}' +
+    '.rs-b.rs-on{background:#1a2a1d;color:#fff}' +
+    '.rs-bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:310;background:#1a2a1d;color:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;font:400 14px/1.2 Figtree,-apple-system,sans-serif;transition:transform .3s;max-width:calc(100vw - 24px)}' +
     '.rs-bar.show{transform:translate(-50%,0)}' +
-    '.rs-bar b{color:#e0bf72;font-weight:600}' +
+    '.rs-bar b{color:#efeae0;font-weight:600}' +
     '.rs-bar .rs-b{border-color:rgba(255,255,255,.35);color:#fff}' +
     '.rs-bar .rs-b.rs-env{border-color:#117a4a}' +
     '.rs-bar .rs-x{background:none;border:0;color:#bfb3a0;font-size:22px;cursor:pointer;padding:0 4px;line-height:1}' +
-    '.rs-lista{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:309;background:#fff;color:#2c2620;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3);width:min(420px,calc(100vw - 24px));max-height:50vh;overflow:auto;padding:8px 0;display:none;font:400 14px/1.35 Jost,-apple-system,sans-serif}' +
+    '.rs-lista{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:309;background:#fff;color:#2c2620;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.3);width:min(420px,calc(100vw - 24px));max-height:50vh;overflow:auto;padding:8px 0;display:none;font:400 14px/1.35 Figtree,-apple-system,sans-serif}' +
     '.rs-lista.show{display:block}' +
     '.rs-lista div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid #f0e8d8}' +
     '.rs-lista div:last-child{border-bottom:0}' +
     '.rs-lista small{display:block;color:#867c69;font-size:12px}' +
     '.rs-lista button{background:none;border:0;color:#a33;font-size:20px;cursor:pointer;line-height:1}' +
-    '.rs-toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:320;background:#2c2620;color:#fff;padding:10px 18px;border-radius:6px;font:400 14px Jost,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}' +
+    '.rs-toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);z-index:320;background:#1a2a1d;color:#fff;padding:10px 18px;border-radius:6px;font:400 14px Figtree,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}' +
     '.rs-toast.show{opacity:1}' +
     'body.rs-com-barra .wa{bottom:92px}' +
-    '.lb .rs-acoes{justify-content:flex-end}.lb .rs-b{color:#fff;border-color:rgba(255,255,255,.45)}.lb .rs-b.rs-env{border-color:#117a4a}.lb .rs-b.rs-on{background:#9c7622;border-color:#9c7622}' +
+    '.lb .rs-acoes{margin-top:4px}.lb .rs-b{flex:1;justify-content:center;min-height:46px}.lb .rs-b.rs-env{background:#fff;color:#1a2a1d;border-color:#1a2a1d}' +
     '@media(max-width:600px){.rs-bar{left:12px;right:12px;transform:translateY(160%);bottom:12px;padding:10px;gap:6px}.rs-bar.show{transform:none}' +
     '.rs-bar .rs-txt{flex:1;font-size:13px}.rs-bar .rs-b{padding:10px 10px;font-size:12px}.rs-bar .rs-copiar{display:none}.rs-lista{bottom:78px}}';
 
@@ -162,7 +163,7 @@
     barra = document.createElement('div'); barra.className = 'rs-bar'; barra.setAttribute('role', 'region'); barra.setAttribute('aria-label', 'Imóveis selecionados');
     barra.innerHTML =
       '<span class="rs-txt"><b class="rs-n">0</b> <a href="#" class="rs-ver" style="color:inherit;text-decoration:underline">selecionado(s)</a></span>' +
-      '<button type="button" class="rs-b rs-env rs-go">📲 Enviar no WhatsApp</button>' +
+      '<button type="button" class="rs-b rs-env rs-go">Enviar no WhatsApp</button>' +
       '<button type="button" class="rs-b rs-copiar">Copiar</button>' +
       '<button type="button" class="rs-x" title="Limpar seleção" aria-label="Limpar seleção">×</button>';
     document.body.appendChild(barra);
@@ -181,7 +182,7 @@
     var n = sel.length;
     barra.querySelector('.rs-n').textContent = n;
     barra.querySelector('.rs-ver').textContent = n === 1 ? 'selecionado' : 'selecionados';
-    barra.querySelector('.rs-go').textContent = n > 1 ? '📲 Enviar os ' + n : '📲 Enviar no WhatsApp';
+    barra.querySelector('.rs-go').textContent = n > 1 ? 'Enviar os ' + n : 'Enviar no WhatsApp';
     barra.classList.toggle('show', n > 0);
     document.body.classList.toggle('rs-com-barra', n > 0);
     if (!n) lista.classList.remove('show');
@@ -192,7 +193,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-rs-sel]'), function (b) {
       var on = idx(b.getAttribute('data-rs-sel')) > -1;
       b.classList.toggle('rs-on', on);
-      b.textContent = on ? '✓ Selecionado' : '＋ Selecionar';
+      b.textContent = on ? '✓ Selecionado' : 'Selecionar';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
@@ -201,8 +202,8 @@
   function botoes(cod, origem) {
     cod = esc(cod); origem = origem || 'card';
     return '<div class="rs-acoes">' +
-      '<button type="button" class="rs-b rs-env" title="Enviar este imóvel pelo WhatsApp" onclick="event.stopPropagation();RS.enviar(\'' + cod + '\',\'' + origem + '\')">📲 Enviar</button>' +
-      '<button type="button" class="rs-b" data-rs-sel="' + cod + '" aria-pressed="false" title="Juntar com outros imóveis para enviar numa só mensagem" onclick="event.stopPropagation();RS.toggle(\'' + cod + '\',\'' + origem + '\')">＋ Selecionar</button>' +
+      '<button type="button" class="rs-b rs-env" title="Enviar este imóvel pelo WhatsApp" onclick="event.stopPropagation();RS.enviar(\'' + cod + '\',\'' + origem + '\')">Enviar</button>' +
+      '<button type="button" class="rs-b" data-rs-sel="' + cod + '" aria-pressed="false" title="Juntar com outros imóveis para enviar numa só mensagem" onclick="event.stopPropagation();RS.toggle(\'' + cod + '\',\'' + origem + '\')">Selecionar</button>' +
       '</div>';
   }
 
@@ -213,9 +214,9 @@
     if (!alvo || document.querySelector('.rs-ficha')) return;
     var box = document.createElement('div'); box.className = 'rs-acoes rs-ficha'; box.style.margin = '0 0 20px';
     box.innerHTML =
-      '<button type="button" class="rs-b rs-env">📲 Enviar este imóvel</button>' +
-      '<button type="button" class="rs-b" data-rs-sel="' + esc(d.c) + '" aria-pressed="false">＋ Selecionar</button>' +
-      '<button type="button" class="rs-b rs-link">🔗 Copiar link</button>';
+      '<button type="button" class="rs-b rs-env">Enviar este imóvel</button>' +
+      '<button type="button" class="rs-b" data-rs-sel="' + esc(d.c) + '" aria-pressed="false">Selecionar</button>' +
+      '<button type="button" class="rs-b rs-link">Copiar link</button>';
     alvo.parentNode.insertBefore(box, alvo.nextSibling);
     visto(d.c, 'ficha'); chegadaPorLink();
     box.querySelector('.rs-env').onclick = function () { enviar(d.c, 'ficha'); };

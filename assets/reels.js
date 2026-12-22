@@ -2,19 +2,19 @@
    Lê /assets/reels/reels.json (gerado pelo workflow reels-site) e mostra:
    - página inicial: seção "Vídeos dos imóveis" logo depois de "Imóveis selecionados",
      selo "▶ Vídeo" nos cards e botão "Assistir ao vídeo" no visualizador de fotos;
-   - ficha /imovel/AR-XXXX/: o vídeo antes das fotos.
+   - ficha /imovel/AR-XXXX/: o vídeo depois das fotos.
    Carregado pelo lead.js (home e fichas). Não depende de nenhum outro script. */
 (function () {
   if (window.__reelsSite) return;
   window.__reelsSite = true;
 
   var CSS =
-    ".rv-sec{padding:72px 0;background:#12100d;color:#f2ece0}" +
-    ".rv-sec .rv-head{text-align:center;max-width:640px;margin:0 auto 34px;padding:0 24px}" +
-    ".rv-sec .rv-eb{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#c9a24b;font-weight:500}" +
-    ".rv-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,48px);font-weight:600;color:#fff;margin:12px 0 8px;line-height:1.1}" +
+    ".rv-sec{padding:clamp(56px,7vw,96px) 0;background:#1a2a1d;color:#f2ece0}" +
+    ".rv-sec .rv-head{max-width:1288px;margin:0 auto 34px;padding:0 24px}" +
+    "" +
+    ".rv-sec h2{font-family:Urbanist,sans-serif;font-size:clamp(30px,5vw,48px);font-weight:600;color:#fff;margin:12px 0 8px;line-height:1.1}" +
     ".rv-sec .rv-head p{color:#cfc4ae;font-size:16px;margin:0}" +
-    ".rv-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 18px;max-width:1248px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}" +
+    ".rv-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 18px;scroll-padding-left:24px;align-items:flex-start;max-width:1288px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}" +
     ".rv-card{flex:0 0 200px;scroll-snap-align:start;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}" +
     ".rv-thumb{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#2a241b center/cover no-repeat;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .25s}" +
     ".rv-card:hover .rv-thumb,.rv-card:focus-visible .rv-thumb{transform:translateY(-4px)}" +
@@ -22,23 +22,23 @@
     ".rv-play:after{content:'';margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}" +
     ".rv-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:12px}" +
     ".rv-t{font-size:14px;line-height:1.35;margin-top:10px;color:#f2ece0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
-    ".rv-s{font-size:12px;color:#c9a24b;letter-spacing:.06em;margin-top:2px}" +
+    ".rv-s{font-size:12px;color:#cfc6b2;letter-spacing:.06em;margin-top:2px}" +
     ".rv-ov{position:fixed;inset:0;z-index:400;background:rgba(10,8,6,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}" +
     ".rv-ov.open{display:flex}" +
     ".rv-ov video{max-height:78vh;max-width:min(92vw,440px);aspect-ratio:9/16;border-radius:10px;background:#000;display:block}" +
     ".rv-x{position:absolute;top:8px;right:12px;z-index:2;width:48px;height:48px;background:rgba(0,0,0,.55);border:0;border-radius:50%;color:#fff;font-size:34px;line-height:1;cursor:pointer}" +
     ".rv-info{margin-top:14px;text-align:center;color:#f2ece0;max-width:440px}" +
-    ".rv-info b{display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.2}" +
+    ".rv-info b{display:block;font-family:Urbanist,sans-serif;font-size:21px;font-weight:600;line-height:1.2}" +
     ".rv-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}" +
-    ".rv-btn{display:inline-block;padding:11px 20px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid #c9a24b}" +
-    ".rv-btn.g{background:#c9a24b;color:#1a150c}.rv-btn.o{background:transparent;color:#e7cf8f}" +
-    ".rv-badge{position:absolute;top:14px;right:14px;z-index:3;background:rgba(18,16,13,.72);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:2px}" +
-    ".rv-lbbtn{margin:10px 0 0;background:transparent;border:1px solid #c9a24b;color:#e7cf8f;padding:9px 16px;border-radius:4px;font-family:inherit;font-size:14px;cursor:pointer}" +
-    ".rv-lbbtn:hover{background:#c9a24b;color:#1a150c}" +
-    ".rv-ficha{margin:0 0 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#12100d;border-radius:12px;padding:16px}" +
+    ".rv-btn{display:inline-block;padding:11px 20px;border-radius:4px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid #cfc6b2}" +
+    ".rv-btn.g{background:#117a4a;border-color:#117a4a;color:#fff}.rv-btn.o{background:transparent;color:#efeae0}" +
+    ".rv-badge{position:absolute;top:12px;right:12px;z-index:3;background:#8e1f2e;color:#fff;font-size:14px;font-weight:600;line-height:1;padding:8px 11px;border-radius:4px}" +
+    ".rv-lbbtn{width:100%;margin:0 0 10px;background:transparent;border:1.5px solid #1a2a1d;color:#1a2a1d;min-height:52px;font-weight:600;border-radius:6px;font-family:inherit;font-size:14px;cursor:pointer}" +
+    ".rv-lbbtn:hover{background:#1a2a1d;color:#fff}" +
+    ".rv-ficha{margin:0 0 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#1a2a1d;border-radius:12px;padding:16px}" +
     ".rv-ficha video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:10px;background:#000;display:block;margin:0 auto}" +
     ".rv-ficha .rv-ftxt{flex:1;min-width:200px;color:#f2ece0;font-size:15px}" +
-    ".rv-ficha .rv-ftxt b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;color:#e7cf8f;font-weight:600;margin-bottom:4px}" +
+    ".rv-ficha .rv-ftxt b{display:block;font-family:Urbanist,sans-serif;font-size:24px;color:#efeae0;font-weight:600;margin-bottom:4px}" +
     "@media(max-width:600px){.rv-sec{padding:52px 0}.rv-card{flex-basis:46vw}.rv-ficha{padding:10px}.rv-ficha .rv-ftxt{display:none}}";
 
   function ev(nome, codigo, origem) {
@@ -119,9 +119,9 @@
       var sec = document.createElement("section");
       sec.id = "videos";
       sec.className = "rv-sec";
-      sec.innerHTML = '<div class="rv-head"><div class="rv-eb">Assista</div><h2>Vídeos dos imóveis</h2>' +
-        "<p>Conheça cada imóvel em menos de um minuto — os mesmos vídeos do nosso Instagram.</p></div>" +
-        '<div class="rv-row">' + itens.map(function (r) {
+      sec.innerHTML = '<div class="rv-head"><h2>Vídeos dos imóveis</h2>' +
+        "<p>Conheça cada imóvel em menos de um minuto.</p></div>" +
+        '<div class="rv-row">' + itens.slice(0, 16).map(function (r) {
           var i = porCod[r.codigo];
           return '<button type="button" class="rv-card" data-cod="' + r.codigo + '" aria-label="Assistir ao vídeo: ' + esc(i.titulo) + '">' +
             '<div class="rv-thumb" style="background-image:url(\'' + r.capa + '\')"><span class="rv-play"></span>' +
@@ -178,7 +178,7 @@
             b.textContent = "▶ Assistir ao vídeo";
             b.onclick = function () { abrir(v, i, "visualizador"); };
             lugar.insertAdjacentElement("afterend", b);
-            lugar.parentNode.insertBefore(document.createElement("br"), b);
+            
           }
         } catch (e) {}
         return r;
@@ -194,8 +194,9 @@
     var box = document.createElement("div");
     box.className = "rv-ficha";
     box.innerHTML = '<video controls playsinline preload="metadata" poster="' + r.capa + '" src="' + r.video + '"></video>' +
-      '<div class="rv-ftxt"><b>Assista ao vídeo</b>Um tour rápido pelo imóvel — o mesmo vídeo publicado no nosso Instagram. Gostou? Fale comigo pelo WhatsApp e agende sua visita.</div>';
-    capa.parentNode.insertBefore(box, capa);
+      '<div class="rv-ftxt"><b>Assista ao vídeo</b>Um tour rápido pelo imóvel — o mesmo do nosso Instagram. Gostou? Fale comigo pelo WhatsApp e agende sua visita.</div>';
+    var gal = document.querySelector(".desc") || capa; // vídeo depois das fotos, do preço e da descrição
+    gal.parentNode.insertBefore(box, gal.nextSibling);
     var vid = box.querySelector("video");
     vid.addEventListener("play", function once() { vid.removeEventListener("play", once); ev("ver_video", codigo, "ficha"); });
   }

@@ -24,8 +24,8 @@
       ? "Quero saber mais sobre este imóvel"
       : "Fale com Angelo Rabêlo";
     var introSub = imovel.codigo
-      ? "Cód. " + imovel.codigo + " — responda os campos abaixo e te chamo em instantes."
-      : "Deixe seus dados que te retorno o quanto antes — ou fale direto pelo WhatsApp.";
+      ? "Cód. " + imovel.codigo + ". Preencha e eu te chamo no WhatsApp."
+      : "Deixe seus dados que eu retorno.";
     return (
       '<h2 class="lead-h">' + introTitulo + "</h2>" +
       '<p class="lead-sub">' + introSub + "</p>" +
@@ -98,7 +98,7 @@
         .then(function (res) {
           if (res.ok && res.data.ok) {
             form.reset();
-            msg.textContent = "Recebido! Vou te responder em breve — se preferir, fale agora mesmo pelo WhatsApp acima.";
+            msg.textContent = "Recebido! Vou te responder em breve — se preferir, fale agora mesmo pelo WhatsApp.";
             msg.className = "lead-msg show ok";
             if (typeof gtag === "function") {
               gtag("event", "lead_formulario", { codigo: imovel.codigo || "(geral)" });
@@ -132,6 +132,15 @@
   if (window.RS || document.querySelector('script[src*="compartilhar.js"]')) return;
   var s = document.createElement("script");
   s.src = "/assets/compartilhar.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
+/* Melhorias das fichas /imovel/AR-XXXX/ — topo, galeria ampliável e barra de contato no celular. */
+(function () {
+  if (!/\/imovel\/AR-/i.test(location.pathname)) return;
+  var s = document.createElement("script");
+  s.src = "/assets/ficha.js";
   s.defer = true;
   document.head.appendChild(s);
 })();

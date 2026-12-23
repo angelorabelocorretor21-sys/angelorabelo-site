@@ -43,7 +43,8 @@ async function chamar(handler, { method = "GET", headers = {}, body } = {}) {
   return r;
 }
 
-const novo = { method: "POST", body: { nome: "Teste", telefone: "81900000000" } };
+const doSite = { host: "www.exemplo.com.br", origin: "https://www.exemplo.com.br" };
+const novo = { method: "POST", headers: doSite, body: { nome: "Teste", telefone: "81900000000" } };
 
 test("lead novo é acrescentado à lista existente", async () => {
   const g = githubFalso({ contents: () => json({ content: b64('[{"id":"1"}]'), encoding: "base64", sha: "a", size: 12 }) });
@@ -119,4 +120,60 @@ test("acertar a senha zera os erros", async () => {
     for (let i = 0; i < 4; i++) assert.equal((await chamar(h, com("errada", "4.4.4.4"))).code, 401);
     assert.equal((await chamar(h, com("senha-de-teste", "4.4.4.4"))).code, 200);
   }
+});
+
+// GitHub falso que guarda o que foi gravado e devolve na leitura seguinte.
+function githubComMemoria() {
+  let leads = [];
+  global.fetch = async (url, op = {}) => {
+    if (op.method === "PUT") {
+      leads = JSON.parse(Buffer.from(JSON.parse(op.body).content, "base64").toString("utf-8"));
+      return json({});
+    }
+    return json({ content: b64(JSON.stringify(leads)), encoding: "base64", sha: "a" });
+  };
+  return () => leads;
+}
+const envio = (extra = {}, ip = "5.5.5.5") => ({
+  method: "POST",
+  headers: { ...doSite, "x-real-ip": ip },
+  body: { ...novo.body, ...extra },
+});
+
+test("formulário: recusa envio que não veio do site", async () => {
+  const leads = githubComMemoria();
+  const h = carregar("lead");
+  for (const origin of [undefined, "null", "https://outro.com"]) {
+    assert.equal((await chamar(h, { ...novo, headers: { ...doSite, origin } })).code, 403);
+  }
+  assert.equal(leads().length, 0);
+});
+
+test("formulário: recusa link no lugar do nome", async () => {
+  const leads = githubComMemoria();
+  assert.equal((await chamar(carregar("lead"), envio({ nome: "Ganhe https://x.com" }))).code, 400);
+  assert.equal(leads().length, 0);
+});
+
+test("formulário: repetido não duplica; outro imóvel ou mensagem é gravado", async () => {
+  const leads = githubComMemoria();
+  const h = carregar("lead");
+  await chamar(h, envio());
+  assert.equal((await chamar(h, envio({ telefone: "(81) 90000-0000" }))).code, 200);
+  assert.equal(leads().length, 1);
+  await chamar(h, envio({ imovelCodigo: "AR-0001" }));
+  await chamar(h, envio({ mensagem: "Quero visitar" }));
+  assert.equal(leads().length, 3);
+});
+
+test("formulário: 6º envio seguido do mesmo IP espera 10 min; outros IPs seguem", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 1e12 });
+  const leads = githubComMemoria();
+  const h = carregar("lead");
+  for (let i = 0; i < 5; i++) assert.equal((await chamar(h, envio({ mensagem: "m" + i }))).code, 200);
+  assert.equal((await chamar(h, envio({ mensagem: "m5" }))).code, 429);
+  assert.equal((await chamar(h, envio({ mensagem: "m6" }, "6.6.6.6"))).code, 200);
+  t.mock.timers.tick(10 * 60 * 1000 + 1);
+  assert.equal((await chamar(h, envio({ mensagem: "m5" }))).code, 200);
+  assert.equal(leads().length, 7);
 });

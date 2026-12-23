@@ -4,6 +4,7 @@
 // (redeploy trigger: forca a Vercel reler as variaveis de ambiente)
 
 const crypto = require("node:crypto");
+const { criarLimite, ipDe } = require("./limite");
 
 const LEADS_PATH = "leads/leads.json";
 
@@ -76,12 +77,8 @@ async function writeLeads(leads, sha, message) {
   }
 }
 
-// Limite de tentativas de senha por IP. Fica na memoria da funcao: cada
-// instancia da Vercel conta em separado e zera ao reiniciar. Dificulta o teste
-// de senhas em serie, mas nao substitui uma senha forte.
-const MAX_ERROS = 5;
-const JANELA_MS = 15 * 60 * 1000;
-const errosPorIp = new Map();
+// 5 senhas erradas bloqueiam o IP por 15 minutos. Nao substitui senha forte.
+const tentativas = criarLimite(5, 15 * 60 * 1000);
 
 function senhaConfere(recebida, esperada) {
   const hash = (v) => crypto.createHash("sha256").update(String(v)).digest();
@@ -91,13 +88,10 @@ function senhaConfere(recebida, esperada) {
 // Confere a senha do painel. Se nao puder seguir, ja responde (401 ou 429) e
 // devolve false.
 function exigirAdmin(req, res) {
-  const agora = Date.now();
-  const ip = req.headers["x-real-ip"] || "desconhecido"; // preenchido pela Vercel
-  for (const [k, v] of errosPorIp) if (v.expira <= agora) errosPorIp.delete(k);
-
-  const erros = errosPorIp.get(ip);
-  if (erros && erros.total >= MAX_ERROS) {
-    res.setHeader("Retry-After", String(Math.ceil((erros.expira - agora) / 1000)));
+  const ip = ipDe(req);
+  const espera = tentativas.espera(ip);
+  if (espera) {
+    res.setHeader("Retry-After", String(espera));
     res.status(429).json({ ok: false, erro: "Muitas tentativas. Aguarde 15 minutos e tente de novo." });
     return false;
   }
@@ -108,14 +102,12 @@ function exigirAdmin(req, res) {
   const recebida =
     req.headers["x-admin-password"] || (req.headers["authorization"] || "").replace(/^Bearer /, "");
   if (esperada && recebida && senhaConfere(recebida, esperada)) {
-    errosPorIp.delete(ip);
+    tentativas.zerar(ip);
     return true;
   }
 
   // Sem senha enviada nao e tentativa: nao conta para o bloqueio.
-  if (recebida) {
-    errosPorIp.set(ip, { total: (erros ? erros.total : 0) + 1, expira: agora + JANELA_MS });
-  }
+  if (recebida) tentativas.contar(ip);
   res.status(401).json({ ok: false, erro: "Senha inválida" });
   return false;
 }

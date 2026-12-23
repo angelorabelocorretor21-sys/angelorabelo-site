@@ -91,6 +91,6 @@ jobs:
           cat out/status.json
           printf '{"git":{"deploymentEnabled":false}}\n' > out/vercel.json
           cd out && git init -q -b reels-saida && git add -A \
-            && git -c user.name="Angelo Rabêlo" -c user.email=angelorabelo.corretor21@gmail.com commit -qm "Reel auto $HOJE" \
+            && git -c user.name="Angelo Rabêlo" -c user.email=307798747+angelorabelocorretor21-sys@users.noreply.github.com commit -qm "Reel auto $HOJE" \
             && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reels-saida
           echo "::notice::status $(tr '\n' ' ' < status.json)"

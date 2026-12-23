@@ -7,6 +7,34 @@
 //   GITHUB_LEADS_REPO   - "angelorabelocorretor21-sys/rabelo-leads-site"
 
 const { readLeads, writeLeads } = require("./_lib/github");
+const { criarLimite, ipDe } = require("./_lib/limite");
+
+// Ate 5 contatos por IP; libera 10 minutos depois do ultimo aceito.
+const envios = criarLimite(5, 10 * 60 * 1000);
+const REPETIDO_MS = 24 * 60 * 60 * 1000;
+
+// O navegador sempre informa de qual site veio o envio. Robo simples que chama
+// a API direto nao informa, ou informa outro site.
+function veioDoSite(req) {
+  try {
+    return new URL(req.headers.origin).host === req.headers.host;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Mesmo contato, imovel e mensagem nas ultimas 24 h (clique duplo ou robo).
+function ehRepetido(leads, lead) {
+  const digitos = (v) => String(v || "").replace(/\D/g, "");
+  const desde = new Date(Date.now() - REPETIDO_MS).toISOString();
+  return leads.some(
+    (l) =>
+      l.criado_em > desde &&
+      digitos(l.telefone) === digitos(lead.telefone) &&
+      l.imovel_codigo === lead.imovel_codigo &&
+      l.mensagem === lead.mensagem
+  );
+}
 
 function jsonResponse(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
@@ -29,6 +57,11 @@ module.exports = async (req, res) => {
   }
   if (req.method !== "POST") {
     jsonResponse(res, 405, { ok: false, erro: "Método não permitido" });
+    return;
+  }
+
+  if (!veioDoSite(req)) {
+    jsonResponse(res, 403, { ok: false, erro: "Envio não reconhecido. Use o formulário do site ou o WhatsApp." });
     return;
   }
 
@@ -64,6 +97,19 @@ module.exports = async (req, res) => {
     return;
   }
 
+  if (/https?:|www\./i.test(nome)) {
+    jsonResponse(res, 400, { ok: false, erro: "Escreva só o seu nome, sem links." });
+    return;
+  }
+
+  const ip = ipDe(req);
+  const espera = envios.espera(ip);
+  if (espera) {
+    res.setHeader("Retry-After", String(espera));
+    jsonResponse(res, 429, { ok: false, erro: "Recebemos vários envios seguidos. Aguarde 10 minutos ou fale pelo WhatsApp." });
+    return;
+  }
+
   const lead = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     nome,
@@ -82,8 +128,13 @@ module.exports = async (req, res) => {
 
   try {
     const { leads, sha } = await readLeads();
+    if (ehRepetido(leads, lead)) {
+      jsonResponse(res, 200, { ok: true });
+      return;
+    }
     leads.push(lead);
     await writeLeads(leads, sha, `Novo lead: ${nome}${imovelCodigo ? " - " + imovelCodigo : ""}`);
+    envios.contar(ip);
     jsonResponse(res, 200, { ok: true });
   } catch (err) {
     console.error(err);

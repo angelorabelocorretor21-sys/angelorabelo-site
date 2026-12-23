@@ -2,7 +2,7 @@
 // Atualiza o status de um lead (novo / contatado / qualificado / descartado).
 // Exige a senha do painel no header X-Admin-Password.
 
-const { readLeads, writeLeads, checkAdminAuth } = require("./_lib/github");
+const { readLeads, writeLeads, exigirAdmin } = require("./_lib/github");
 
 const STATUS_VALIDOS = ["novo", "contatado", "qualificado", "descartado"];
 
@@ -11,10 +11,7 @@ module.exports = async (req, res) => {
     res.status(405).json({ ok: false, erro: "Método não permitido" });
     return;
   }
-  if (!checkAdminAuth(req)) {
-    res.status(401).json({ ok: false, erro: "Senha inválida" });
-    return;
-  }
+  if (!exigirAdmin(req, res)) return;
 
   let body = req.body;
   if (typeof body === "string") {

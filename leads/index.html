@@ -160,6 +160,7 @@
   function loadLeads(){
     return fetch('/api/leads', {headers: authHeaders()}).then(function(r){
       if(r.status === 401) throw new Error('senha');
+      if(r.status === 429) throw new Error('limite');
       return r.json();
     }).then(function(data){
       if(!data.ok) throw new Error(data.erro || 'erro');
@@ -188,8 +189,10 @@
     loadLeads().then(function(){
       document.getElementById('gate').style.display = 'none';
       document.getElementById('app').style.display = 'block';
-    }).catch(function(){
-      document.getElementById('gate-err').textContent = 'Senha incorreta ou erro ao carregar.';
+    }).catch(function(e){
+      document.getElementById('gate-err').textContent = e.message === 'senha' ? 'Senha incorreta.'
+        : e.message === 'limite' ? 'Muitas tentativas. Aguarde 15 minutos e tente de novo.'
+        : 'Não foi possível carregar os leads agora. Os dados não foram alterados.';
     });
   });
   document.getElementById('gate-pass').addEventListener('keydown', function(ev){

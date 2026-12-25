@@ -1,0 +1,141 @@
+{
+ "data": "2026-12-25",
+ "codigo": "AR-0054",
+ "codigo_rjweb": "1092",
+ "titulo": "Fazenda 230 ha à Venda em Cotunguba - Gravatá",
+ "tipo": "Fazenda",
+ "categoria": "rural",
+ "cidade": "Gravatá",
+ "preco": "R$ 8.970.000",
+ "formato": "LOCALIZACAO",
+ "gancho": "230 hectares em Gravatá. Quanto vale?",
+ "musica": "mixkit-113.mp3",
+ "estilo_musical": "reels-musicas",
+ "fotos_usadas": [
+  29,
+  9,
+  11,
+  18,
+  23,
+  24,
+  25,
+  26,
+  27,
+  20
+ ],
+ "notas_fotos": {
+  "29": {
+   "nota": 94.0,
+   "ia": null,
+   "externa": true
+  },
+  "9": {
+   "nota": 85.6,
+   "ia": null,
+   "externa": true
+  },
+  "11": {
+   "nota": 89.5,
+   "ia": null,
+   "externa": true
+  },
+  "18": {
+   "nota": 85.9,
+   "ia": null,
+   "externa": true
+  },
+  "23": {
+   "nota": 93.1,
+   "ia": null,
+   "externa": true
+  },
+  "24": {
+   "nota": 90.8,
+   "ia": null,
+   "externa": true
+  },
+  "25": {
+   "nota": 86.8,
+   "ia": null,
+   "externa": true
+  },
+  "26": {
+   "nota": 87.7,
+   "ia": null,
+   "externa": true
+  },
+  "27": {
+   "nota": 90.4,
+   "ia": null,
+   "externa": true
+  },
+  "20": {
+   "nota": 88.3,
+   "ia": null,
+   "externa": false
+  }
+ },
+ "reel": {
+  "duracao": 29.5,
+  "resolucao": [
+   1080,
+   1920
+  ],
+  "audio": true,
+  "tamanho_mb": 27.29
+ },
+ "stories": [
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 3.25
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 2.27
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 2.74
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.26
+  }
+ ],
+ "arquivos": {
+  "reel": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/reel.mp4",
+  "capa": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/capa.jpg",
+  "stories": [
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/story1.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/story2.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/story3.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/story4.mp4"
+  ],
+  "legenda": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0054/legenda.txt"
+ },
+ "problemas": [],
+ "avisos": [
+  "Imóvel só com fotos antigas: 10 foto(s) com faixa verde usadas JÁ CORTADAS (faixa e equipe removidas automaticamente): [29, 9, 11, 18, 23, 24, 25, 26, 27, 20]"
+ ],
+ "aprovado_qc": true
+}

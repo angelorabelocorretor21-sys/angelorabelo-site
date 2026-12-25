@@ -1,0 +1,59 @@
+{
+ "id": "auto-2026-12-25",
+ "acao": "auto",
+ "data": "2026-12-25",
+ "codigo": "AR-0054",
+ "ok": true,
+ "rc": 0,
+ "categoria_dia": "Sex potencial comercial",
+ "tentativas": [
+  {
+   "codigo": "AR-0024",
+   "motivo": "QC: Legenda com números fora do cadastro: '0024' em: 🌿 O REFÚGIO NO CAMPO QUE VOCÊ PROCURAVA!\n\n30 hectares em Gravatá. Quanto vale?\n\n🏡 Fazenda com 30 hectares em Gravatá - PE.\n\nNatureza, espaço e tranquilidade num só lugar. Uma propriedade para viver, produzir ou descansar longe da correria da cidade.\n\n"
+  },
+  {
+   "codigo": "AR-0093",
+   "motivo": "só 5 fotos boas"
+  },
+  {
+   "codigo": "AR-0130",
+   "motivo": "QC: Legenda com números fora do cadastro: '24' em: 🚨 ESSE IMÓVEL EM GRAVATÁ VAI TE SURPREENDER!\n\nR$ 9 milhões em Gravatá. Vale o preço?\n\n🏡 Mansão em Condomínio de Alto Padrão, Gravatá\n\nImagine reunir a família inteira… e ainda sobrar suíte para os amigos. São 12 SUÍTES em 2.000 m² construídos, num terre"
+  }
+ ],
+ "codigo2": "AR-0100",
+ "ok2": true,
+ "rc2": 0,
+ "categoria_dia2": "Seg residencial",
+ "tentativas2": [],
+ "musicas": 12,
+ "arquivos": [
+  "capa.jpg",
+  "contato.jpg",
+  "erro.txt",
+  "legenda.txt",
+  "qc.json",
+  "quadros.jpg",
+  "reel.mp4",
+  "resultado.json",
+  "roteiro.json",
+  "story1.mp4",
+  "story2.mp4",
+  "story3.mp4",
+  "story4.mp4"
+ ],
+ "arquivos2": [
+  "capa.jpg",
+  "contato.jpg",
+  "erro.txt",
+  "legenda.txt",
+  "qc.json",
+  "quadros.jpg",
+  "reel.mp4",
+  "resultado.json",
+  "roteiro.json",
+  "story1.mp4",
+  "story2.mp4",
+  "story3.mp4",
+  "story4.mp4"
+ ]
+}

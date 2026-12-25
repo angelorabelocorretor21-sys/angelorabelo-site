@@ -1,0 +1,141 @@
+{
+ "data": "2026-12-25",
+ "codigo": "AR-0100",
+ "codigo_rjweb": "1233",
+ "titulo": "Casa em Condomínio à Venda – Próximo ao Villa Hípica | Gravatá/PE",
+ "tipo": "Casa em condomínio",
+ "categoria": "urbano",
+ "cidade": "Gravatá",
+ "preco": "R$ 280.000",
+ "formato": "LISTA",
+ "gancho": "75 m² em Gravatá. Quanto vale?",
+ "musica": "mixkit-113.mp3",
+ "estilo_musical": "reels-musicas",
+ "fotos_usadas": [
+  1,
+  5,
+  12,
+  13,
+  0,
+  3,
+  4,
+  6,
+  7,
+  8
+ ],
+ "notas_fotos": {
+  "1": {
+   "nota": 82.4,
+   "ia": null,
+   "externa": true
+  },
+  "5": {
+   "nota": 75.5,
+   "ia": null,
+   "externa": true
+  },
+  "12": {
+   "nota": 72.6,
+   "ia": null,
+   "externa": true
+  },
+  "13": {
+   "nota": 75.8,
+   "ia": null,
+   "externa": true
+  },
+  "0": {
+   "nota": 77.4,
+   "ia": null,
+   "externa": false
+  },
+  "3": {
+   "nota": 68.5,
+   "ia": null,
+   "externa": false
+  },
+  "4": {
+   "nota": 68.5,
+   "ia": null,
+   "externa": false
+  },
+  "6": {
+   "nota": 71.1,
+   "ia": null,
+   "externa": false
+  },
+  "7": {
+   "nota": 81.0,
+   "ia": null,
+   "externa": false
+  },
+  "8": {
+   "nota": 71.3,
+   "ia": null,
+   "externa": false
+  }
+ },
+ "reel": {
+  "duracao": 30.3,
+  "resolucao": [
+   1080,
+   1920
+  ],
+  "audio": true,
+  "tamanho_mb": 14.55
+ },
+ "stories": [
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.56
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.67
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.4
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.26
+  }
+ ],
+ "arquivos": {
+  "reel": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/reel.mp4",
+  "capa": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/capa.jpg",
+  "stories": [
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/story1.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/story2.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/story3.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/story4.mp4"
+  ],
+  "legenda": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2026-12-25_AR-0100/legenda.txt"
+ },
+ "problemas": [],
+ "avisos": [
+  "Imóvel só com fotos antigas: 10 foto(s) com faixa verde usadas JÁ CORTADAS (faixa e equipe removidas automaticamente): [1, 5, 12, 13, 0, 3, 4, 6, 7, 8]"
+ ],
+ "aprovado_qc": true
+}

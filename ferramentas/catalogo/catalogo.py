@@ -8,7 +8,7 @@ Roda no GitHub Actions (workflow catalogo-meta: todo dia às 06:52 e a cada atua
    cujo preço/título/tipo/local/fichas mudaram (controle em catalogo/img/hashes.json).
 2. Feed da Meta (catalogo/meta-feed.csv), que a Meta busca sozinha todo dia às 18:10.
 
-Fora do catálogo: imóveis sem preço ("sob consulta"), AR-0034 e AR-0108 (nunca divulgar) e AR-0096 (preço suspeito).
+Fora do catálogo: imóveis sem preço ("sob consulta"), AR-0034 e AR-0108 (nunca divulgar).
 Uso: python3 ferramentas/catalogo/catalogo.py   (variável CHROME = caminho do Chrome/Chromium)
 """
 import csv, hashlib, html, io, json, os, re, subprocess, sys, tempfile, urllib.request
@@ -17,7 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(os.path.dirname(AQUI))
 IMG = os.path.join(SITE, "catalogo", "img")
 BASE = "https://www.angelorabeloimoveis.com.br"
-FORA = {"AR-0034", "AR-0108", "AR-0096"}
+FORA = {"AR-0034", "AR-0108"}
 sys.path.insert(0, os.path.dirname(AQUI))
 from faixa import sem_faixa
 CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

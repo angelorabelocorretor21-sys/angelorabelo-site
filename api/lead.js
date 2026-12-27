@@ -5,6 +5,8 @@
 // Variaveis de ambiente necessarias (Vercel > Project > Settings > Environment Variables):
 //   GITHUB_TOKEN        - fine-grained PAT com Contents:read/write no repo de leads
 //   GITHUB_LEADS_REPO   - "angelorabelocorretor21-sys/rabelo-leads-site"
+//   CRM_LEAD_URL        - endereco do CRM que recebe o contato (.../api/lead)
+//   CRM_LEAD_CHAVE      - chave combinada com o CRM
 
 const { alterarLeads } = require("./_lib/github");
 const { criarLimite, ipDe } = require("./_lib/limite");
@@ -39,6 +41,34 @@ function ehRepetido(leads, lead) {
 function jsonResponse(res, status, body) {
   res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
   res.end(JSON.stringify(body));
+}
+
+// Manda o contato para o CRM. Se o CRM nao responder em 6 s, o arquivo de leads
+// continua sendo a reserva e o cliente nao percebe nada.
+async function mandarAoCrm(lead) {
+  const url = process.env.CRM_LEAD_URL;
+  const chave = process.env.CRM_LEAD_CHAVE;
+  if (!url || !chave) return false;
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-lead-chave": chave },
+      body: JSON.stringify({
+        nome: lead.nome,
+        telefone: lead.telefone,
+        email: lead.email,
+        mensagem: lead.mensagem,
+        imovelCodigo: lead.imovel_codigo,
+        optInMarketing: lead.opt_in_marketing,
+      }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!r.ok) console.error("CRM respondeu " + r.status);
+    return r.ok;
+  } catch (e) {
+    console.error("CRM fora do ar: " + e.message);
+    return false;
+  }
 }
 
 function isValidPhone(v) {
@@ -126,6 +156,7 @@ module.exports = async (req, res) => {
     status: "novo",
   };
 
+  const noCrm = mandarAoCrm(lead);
   try {
     let gravou = false;
     await alterarLeads((leads) => {
@@ -135,9 +166,15 @@ module.exports = async (req, res) => {
       return `Novo lead: ${nome}${imovelCodigo ? " - " + imovelCodigo : ""}`;
     });
     if (gravou) envios.contar(ip);
+    await noCrm;
     jsonResponse(res, 200, { ok: true });
   } catch (err) {
     console.error(err);
+    if (await noCrm) {
+      envios.contar(ip);
+      jsonResponse(res, 200, { ok: true });
+      return;
+    }
     jsonResponse(res, 500, {
       ok: false,
       erro: "Não foi possível registrar seu contato agora. Tente novamente ou use o WhatsApp.",

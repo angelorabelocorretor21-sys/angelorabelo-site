@@ -1,0 +1,10 @@
+# Arquivos internos: continuam no repositório, mas não são servidos pelo site.
+.claude
+.github
+README.md
+ferramentas
+testes
+catalogo/fontes
+# Imóveis que não devem ser divulgados
+assets/**/AR-0034*
+assets/**/AR-0108*

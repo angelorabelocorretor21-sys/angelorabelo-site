@@ -73,7 +73,27 @@ async function writeLeads(leads, sha, message) {
   });
   if (!resp.ok) {
     const text = await resp.text();
-    throw new Error(`Falha ao gravar leads.json: ${resp.status} ${text}`);
+    const erro = new Error(`Falha ao gravar leads.json: ${resp.status} ${text}`);
+    erro.status = resp.status;
+    throw erro;
+  }
+}
+
+// Le, altera e grava. Se outro contato chegar no mesmo instante, o GitHub recusa
+// a gravacao (409 ou 422): le de novo e repete, para nenhum lead se perder.
+// "mudar" altera a lista e devolve a mensagem da gravacao; vazio = nada a gravar.
+async function alterarLeads(mudar) {
+  for (let n = 1; ; n++) {
+    const { leads, sha } = await readLeads();
+    const mensagem = mudar(leads);
+    if (!mensagem) return;
+    try {
+      await writeLeads(leads, sha, mensagem);
+      return;
+    } catch (e) {
+      if ((e.status !== 409 && e.status !== 422) || n === 5) throw e;
+      await new Promise((r) => setTimeout(r, 150 * n + Math.random() * 150));
+    }
   }
 }
 
@@ -112,4 +132,4 @@ function exigirAdmin(req, res) {
   return false;
 }
 
-module.exports = { readLeads, writeLeads, exigirAdmin, LEADS_PATH };
+module.exports = { readLeads, writeLeads, alterarLeads, exigirAdmin, LEADS_PATH };

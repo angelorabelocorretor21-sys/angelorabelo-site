@@ -6,7 +6,7 @@
 //   GITHUB_TOKEN        - fine-grained PAT com Contents:read/write no repo de leads
 //   GITHUB_LEADS_REPO   - "angelorabelocorretor21-sys/rabelo-leads-site"
 
-const { readLeads, writeLeads } = require("./_lib/github");
+const { alterarLeads } = require("./_lib/github");
 const { criarLimite, ipDe } = require("./_lib/limite");
 
 // Ate 5 contatos por IP; libera 10 minutos depois do ultimo aceito.
@@ -127,14 +127,14 @@ module.exports = async (req, res) => {
   };
 
   try {
-    const { leads, sha } = await readLeads();
-    if (ehRepetido(leads, lead)) {
-      jsonResponse(res, 200, { ok: true });
-      return;
-    }
-    leads.push(lead);
-    await writeLeads(leads, sha, `Novo lead: ${nome}${imovelCodigo ? " - " + imovelCodigo : ""}`);
-    envios.contar(ip);
+    let gravou = false;
+    await alterarLeads((leads) => {
+      gravou = !ehRepetido(leads, lead);
+      if (!gravou) return null;
+      leads.push(lead);
+      return `Novo lead: ${nome}${imovelCodigo ? " - " + imovelCodigo : ""}`;
+    });
+    if (gravou) envios.contar(ip);
     jsonResponse(res, 200, { ok: true });
   } catch (err) {
     console.error(err);

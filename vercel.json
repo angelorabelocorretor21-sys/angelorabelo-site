@@ -1,8 +1,86 @@
 {
   "redirects": [
-    { "source": "/AR-:num(\\d{4})", "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num", "permanent": false },
-    { "source": "/ar-:num(\\d{4})", "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num", "permanent": false },
-    { "source": "/Ar-:num(\\d{4})", "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num", "permanent": false },
-    { "source": "/bio", "destination": "/links/?utm_source=instagram&utm_medium=bio", "permanent": false }
+    {
+      "source": "/AR-:num(\\d{4})",
+      "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num",
+      "permanent": false
+    },
+    {
+      "source": "/ar-:num(\\d{4})",
+      "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num",
+      "permanent": false
+    },
+    {
+      "source": "/Ar-:num(\\d{4})",
+      "destination": "/imovel/AR-:num/?utm_source=instagram&utm_medium=legenda&utm_campaign=AR-:num",
+      "permanent": false
+    },
+    {
+      "source": "/bio",
+      "destination": "/links/?utm_source=instagram&utm_medium=bio",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/leads/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(webp|jpg|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
   ]
 }

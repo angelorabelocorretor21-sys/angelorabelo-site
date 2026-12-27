@@ -177,3 +177,32 @@ test("formulário: 6º envio seguido do mesmo IP espera 10 min; outros IPs segue
   assert.equal((await chamar(h, envio({ mensagem: "m5" }))).code, 200);
   assert.equal(leads().length, 7);
 });
+
+test("dois contatos no mesmo instante: tenta de novo e preserva os dois", async () => {
+  let lidas = 0, puts = 0, salvo;
+  global.fetch = async (url, op = {}) => {
+    if (op.method === "PUT") {
+      if (++puts === 1) return json({}, 409);
+      salvo = JSON.parse(op.body);
+      return json({});
+    }
+    return json(++lidas === 1
+      ? { content: b64("[]"), encoding: "base64", sha: "a" }
+      : { content: b64('[{"id":"outro"}]'), encoding: "base64", sha: "b" });
+  };
+  assert.equal((await chamar(carregar("lead"), novo)).code, 200);
+  const l = JSON.parse(Buffer.from(salvo.content, "base64").toString("utf-8"));
+  assert.equal(salvo.sha, "b");
+  assert.deepEqual([l.length, l[0].id, l[1].nome], [2, "outro", "Teste"]);
+});
+
+test("mudança de status grava só o contato certo; código inexistente não grava", async () => {
+  const lista = { contents: () => json({ content: b64('[{"id":"1","nome":"A","status":"novo"},{"id":"2","nome":"B","status":"novo"}]'), encoding: "base64", sha: "a" }) };
+  const pede = (id) => ({ method: "POST", headers: { "x-admin-password": "senha-de-teste", "x-real-ip": "9.9.9.9" }, body: { id, status: "contatado" } });
+  let g = githubFalso(lista);
+  assert.equal((await chamar(carregar("lead-status"), pede("2"))).code, 200);
+  assert.deepEqual(g[0].leads.map((l) => l.status), ["novo", "contatado"]);
+  g = githubFalso(lista);
+  assert.equal((await chamar(carregar("lead-status"), pede("9"))).code, 404);
+  assert.equal(g.length, 0);
+});

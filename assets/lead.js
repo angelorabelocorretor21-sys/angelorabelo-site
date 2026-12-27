@@ -42,6 +42,7 @@
       '"></textarea></div>' +
       '<label class="lead-opt"><input type="checkbox" name="optInMarketing"> Quero receber novas oportunidades de imóveis pelo WhatsApp ou e-mail.</label>' +
       '<input class="lead-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="lead-sub" style="grid-column:1/-1;margin:0;font-size:13px">Usamos seus dados só para responder ao contato. <a href="/politica-de-privacidade.html" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.</p>' +
       '<button class="lead-submit" type="submit">Enviar</button>' +
       '<p class="lead-msg" role="status"></p>' +
       "</form>"

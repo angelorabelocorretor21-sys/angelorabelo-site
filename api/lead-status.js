@@ -2,7 +2,7 @@
 // Atualiza o status de um lead (novo / contatado / qualificado / descartado).
 // Exige a senha do painel no header X-Admin-Password.
 
-const { readLeads, writeLeads, exigirAdmin } = require("./_lib/github");
+const { alterarLeads, exigirAdmin } = require("./_lib/github");
 
 const STATUS_VALIDOS = ["novo", "contatado", "qualificado", "descartado"];
 
@@ -30,15 +30,19 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { leads, sha } = await readLeads();
-    const lead = leads.find((l) => l.id === id);
-    if (!lead) {
+    let achou = false;
+    await alterarLeads((leads) => {
+      const lead = leads.find((l) => l.id === id);
+      achou = Boolean(lead);
+      if (!lead) return null;
+      lead.status = status;
+      lead.atualizado_em = new Date().toISOString();
+      return `Status atualizado: ${lead.nome} -> ${status}`;
+    });
+    if (!achou) {
       res.status(404).json({ ok: false, erro: "Lead não encontrado." });
       return;
     }
-    lead.status = status;
-    lead.atualizado_em = new Date().toISOString();
-    await writeLeads(leads, sha, `Status atualizado: ${lead.nome} -> ${status}`);
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error(err);

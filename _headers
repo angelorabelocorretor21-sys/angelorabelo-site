@@ -1,0 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# Endereço de teste: fora do Google e sem contar visita no Analytics.
+https://site-rabelo.:conta.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'

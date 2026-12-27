@@ -1,0 +1,14 @@
+{
+  // Site angelorabeloimoveis.com.br na Cloudflare. Publicar: npx wrangler deploy
+  "name": "site-rabelo",
+  "account_id": "d446a640136845da44092414b4768de9",
+  "main": "nuvem/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
+  "services": [{ "binding": "CRM", "service": "crm-rabelo" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "site-rabelo", "database_id": "da9b0312-df19-4820-a901-7cc32565d8e5", "migrations_dir": "nuvem/migrations" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}

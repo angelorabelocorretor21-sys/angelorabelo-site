@@ -1,0 +1,24 @@
+# Não são servidos pelo site.
+.git
+.git/**
+.github
+.claude
+.gitignore
+.vercelignore
+.wrangler
+.assetsignore
+node_modules
+__pycache__
+README.md
+vercel.json
+wrangler.jsonc
+nuvem
+api
+leads
+ferramentas
+testes
+tools
+catalogo/fontes
+# Imóveis que não devem ser divulgados
+assets/**/AR-0034*
+assets/**/AR-0108*

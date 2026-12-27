@@ -1,6 +1,7 @@
 // Só passa por aqui o que não é arquivo do site: links curtos, formulário e página não encontrada.
 const CRM = 'https://crm-rabelo.angelorabelo-corretor21.workers.dev';
 const SEGURANCA = {
+  'strict-transport-security': 'max-age=63072000',
   'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'content-security-policy': "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",

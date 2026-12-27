@@ -1,7 +1,6 @@
 {
   // Site angelorabeloimoveis.com.br na Cloudflare. Publicar: npx wrangler deploy
   "name": "site-rabelo",
-  "account_id": "d446a640136845da44092414b4768de9",
   "main": "nuvem/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,

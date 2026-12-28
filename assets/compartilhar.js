@@ -34,11 +34,14 @@
       return { c: i.codigoAR, t: (i.titulo || '').trim(), l: [i.bairro, i.cidade].filter(Boolean).join(' · '), p: preco, f: f.join(' · ') };
     } catch (e) { return null; }
   }
+  /* Guarda sempre em português; a mensagem é traduzida só na hora de enviar */
+  function pt(el) { return (window.IDI ? IDI.original(el) : el.textContent).trim(); }
+  function noIdioma(texto) { return window.IDI ? IDI.mensagem(texto, true) : texto; }
   function daFicha() {
     var m = location.pathname.match(/\/imovel\/(AR-\d+)\/?/i);
     if (!m) return null;
-    function txt(sel) { var el = document.querySelector(sel); return el ? el.textContent.trim() : ''; }
-    var f = Array.prototype.map.call(document.querySelectorAll('.feats li'), function (li) { return li.textContent.trim(); })
+    function txt(sel) { var el = document.querySelector(sel); return el ? pt(el) : ''; }
+    var f = Array.prototype.map.call(document.querySelectorAll('.feats li'), pt)
       .filter(function (s) { return !/banheiro/i.test(s); });
     return { c: m[1].toUpperCase(), t: txt('h1'), l: txt('.loc'), p: txt('.preco') || 'Consulte', f: f.join(' · ') };
   }
@@ -65,7 +68,7 @@
     return s;
   }
   function abrirWhats(texto) {
-    var url = 'https://wa.me/?text=' + encodeURIComponent(texto);
+    var url = 'https://wa.me/?text=' + encodeURIComponent(noIdioma(texto));
     var w = window.open(url, '_blank');
     if (!w) location.href = url;
   }
@@ -169,7 +172,7 @@
     document.body.appendChild(barra);
     lista = document.createElement('div'); lista.className = 'rs-lista'; document.body.appendChild(lista);
     barra.querySelector('.rs-go').onclick = enviarSelecao;
-    barra.querySelector('.rs-copiar').onclick = function () { copiar(msgVarios(sel), 'Mensagem copiada — cole no WhatsApp'); };
+    barra.querySelector('.rs-copiar').onclick = function () { copiar(noIdioma(msgVarios(sel)), 'Mensagem copiada — cole no WhatsApp'); };
     barra.querySelector('.rs-x').onclick = function () { lista.classList.remove('show'); limpar(); };
     barra.querySelector('.rs-ver').onclick = function (e) { e.preventDefault(); lista.classList.toggle('show'); };
     lista.addEventListener('click', function (e) {
@@ -221,7 +224,7 @@
     visto(d.c, 'ficha'); chegadaPorLink();
     box.querySelector('.rs-env').onclick = function () { enviar(d.c, 'ficha'); };
     box.querySelector('[data-rs-sel]').onclick = function () { toggle(d.c, 'ficha'); };
-    box.querySelector('.rs-link').onclick = function () { copiar(urlFicha(d.c) + '?utm_source=link_copiado&utm_medium=compartilhamento&utm_campaign=' + d.c, 'Link copiado'); ev('copiar_link_imovel', { codigo: d.c }); };
+    box.querySelector('.rs-link').onclick = function () { copiar(noIdioma(urlFicha(d.c) + '?utm_source=link_copiado&utm_medium=compartilhamento&utm_campaign=' + d.c), 'Link copiado'); ev('copiar_link_imovel', { codigo: d.c }); };
   }
 
   window.RS = { visto: visto, enviar: enviar, toggle: toggle, limpar: limpar, botoes: botoes, pintar: pintar, aviso: aviso, enviarSelecao: enviarSelecao };

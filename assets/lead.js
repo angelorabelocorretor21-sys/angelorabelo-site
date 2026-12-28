@@ -1,13 +1,23 @@
 /* assets/lead.js — formulário de contato compartilhado (home + fichas de imóvel)
    Detecta sozinho o código do imóvel pela URL (/imovel/AR-XXXX/) quando existe.
    Envia para /api/lead. Não depende de nenhum outro script da página. */
+/* Bandeiras e tradução (português, inglês, espanhol). A home já inclui o script direto. */
 (function () {
+  if (window.IDI || document.querySelector('script[src*="idiomas.js"]')) return;
+  var s = document.createElement("script");
+  s.src = "/assets/idiomas.js";
+  document.head.appendChild(s);
+})();
+
+(function () {
+  /* O CRM recebe sempre o título em português, mesmo com a página traduzida */
+  function pt(el) { return (window.IDI ? IDI.original(el) : el.textContent).trim(); }
   function detectImovel() {
     var m = location.pathname.match(/\/imovel\/([A-Za-z0-9-]+)\/?/);
     if (!m) return { codigo: null, titulo: null };
     var codigo = m[1];
     var h1 = document.querySelector("h1");
-    var titulo = h1 ? h1.textContent.trim() : document.title;
+    var titulo = h1 ? pt(h1) : document.title;
     return { codigo: codigo, titulo: titulo };
   }
 
@@ -69,13 +79,15 @@
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (imovel.codigo) imovel = detectImovel();
+      var idioma = window.IDI ? IDI.nome() : "";
       msg.className = "lead-msg";
       var fd = new FormData(form);
       var payload = {
         nome: fd.get("nome"),
         telefone: fd.get("telefone"),
         email: fd.get("email"),
-        mensagem: fd.get("mensagem"),
+        mensagem: (idioma ? "[Quer atendimento em " + idioma + "] " : "") + fd.get("mensagem"),
         optInMarketing: fd.get("optInMarketing") === "on",
         website: fd.get("website"),
         imovelCodigo: imovel.codigo,

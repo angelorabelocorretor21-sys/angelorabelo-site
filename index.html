@@ -231,6 +231,7 @@ footer h3{font-size:17px;letter-spacing:0;margin-bottom:10px;color:#fff}
 </style>
 </head>
 <body>
+<script src="/assets/idiomas.js"></script>
 <a class="pular" href="#imoveis">Ir para os imóveis</a>
 
 <header id="hdr">
@@ -471,7 +472,7 @@ const semAc=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 function filtered(){
   const q=semAc($('f-busca').value).trim(), fin=$('f-fin').value, cid=$('f-cidade').value, qt=+$('f-quartos').value, fx=$('f-faixa').value, od=$('f-ordem').value;
   const l=IMOVEIS.filter(i=>noGrupo(i,CAT_ATIVA)&&(!fin||String(i.finalidade||'').includes(fin))&&(!cid||i.cidade===cid)&&(!qt||+i.quartos>=qt)&&naFaixa(i,fx)&&
-    (!q||q.split(/\s+/).every(p=>semAc([i.titulo,i.codigo,i.codigoAR,i.cidade,i.bairro,i.tipo].join(' ')).includes(p))));
+    (!q||q.split(/\s+/).every(p=>semAc([i.titulo,i.codigo,i.codigoAR,i.cidade,i.bairro,i.tipo].concat(window.IDI&&IDI.lang!=='pt'?[IDI.t(i.titulo||''),IDI.t(i.tipo||'')]:[]).join(' ')).includes(p))));
   const v=i=>vendaOk(i)||(od==='menor'?Infinity:0);
   return od?l.sort((a,b)=>od==='menor'?(v(a)===v(b)?0:v(a)-v(b)):v(b)-v(a)):l.reverse();
 }

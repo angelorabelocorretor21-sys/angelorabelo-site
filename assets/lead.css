@@ -82,3 +82,6 @@ html body.fx-faixa>.wrap .galeria img,html body.fx-faixa>.wrap .capa,html body.f
 .mk-f{position:relative;display:block}
 .galeria .mk-f::after{top:6px;right:6px;width:56%}
 .mk{position:absolute;pointer-events:none;height:auto!important;max-width:none!important;max-height:none!important;clip-path:none!important;border-radius:0!important}
+
+/* Lugar reservado para as bandeiras (assets/idiomas.js), para a página não pular ao carregar */
+html body::before{content:"";display:block;height:44px;background:#1a2a1d}

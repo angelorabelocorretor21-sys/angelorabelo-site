@@ -1,5 +1,19 @@
 [
  {
+  "codigo": "AR-0081",
+  "data": "2026-12-30",
+  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1798699705/reels/AR-0081.mp4",
+  "capa": "/assets/reels/AR-0081.jpg",
+  "duracao": 30.2
+ },
+ {
+  "codigo": "AR-0077",
+  "data": "2026-12-30",
+  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1798699686/reels/AR-0077.mp4",
+  "capa": "/assets/reels/AR-0077.jpg",
+  "duracao": 29.2
+ },
+ {
   "codigo": "AR-0158",
   "data": "2026-12-29",
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1798627924/reels/AR-0158.mp4",
@@ -278,6 +292,13 @@
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796913339/reels/AR-0021.mp4",
   "capa": "/assets/reels/AR-0021.jpg",
   "duracao": 25.6
+ },
+ {
+  "codigo": "AR-0026",
+  "data": "2026-12-09",
+  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1798648847/reels/AR-0026-v2.mp4",
+  "capa": "/assets/reels/AR-0026.jpg",
+  "duracao": 89.6
  },
  {
   "codigo": "AR-0110",
@@ -728,13 +749,6 @@
   "duracao": 30.7
  },
  {
-  "codigo": "AR-0081",
-  "data": "2026-10-23",
-  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661605/reels/AR-0081.mp4",
-  "capa": "/assets/reels/AR-0081.jpg",
-  "duracao": 30.3
- },
- {
   "codigo": "AR-0042",
   "data": "2026-10-23",
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661606/reels/AR-0042.mp4",
@@ -761,13 +775,6 @@
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661611/reels/AR-0084.mp4",
   "capa": "/assets/reels/AR-0084.jpg",
   "duracao": 30.7
- },
- {
-  "codigo": "AR-0077",
-  "data": "2026-10-21",
-  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661612/reels/AR-0077.mp4",
-  "capa": "/assets/reels/AR-0077.jpg",
-  "duracao": 28.4
  },
  {
   "codigo": "AR-0066",
@@ -824,13 +831,6 @@
   "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1796661631/reels/AR-0135.mp4",
   "capa": "/assets/reels/AR-0135.jpg",
   "duracao": 30.3
- },
- {
-  "codigo": "AR-0026",
-  "data": "2026-12-09",
-  "video": "https://res.cloudinary.com/hjz5nlqr/video/upload/v1798648847/reels/AR-0026-v2.mp4",
-  "capa": "/assets/reels/AR-0026.jpg",
-  "duracao": 89.6
  },
  {
   "codigo": "AR-0046",

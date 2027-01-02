@@ -1,0 +1,141 @@
+{
+ "data": "2027-01-02",
+ "codigo": "AR-0071",
+ "codigo_rjweb": "1256",
+ "titulo": "Casa de Alto Padrão em Condomínio – Chã Grande/PE",
+ "tipo": "Casa em condomínio",
+ "categoria": "urbano",
+ "cidade": "Chã Grande",
+ "preco": "R$ 3.000.000",
+ "formato": "LISTA",
+ "gancho": "R$ 3 milhões em Chã Grande. Vale o preço?",
+ "musica": "mixkit-134.mp3",
+ "estilo_musical": "reels-musicas",
+ "fotos_usadas": [
+  29,
+  0,
+  1,
+  2,
+  3,
+  5,
+  9,
+  14,
+  25,
+  27
+ ],
+ "notas_fotos": {
+  "29": {
+   "nota": 87.3,
+   "ia": null,
+   "externa": true
+  },
+  "0": {
+   "nota": 78.4,
+   "ia": null,
+   "externa": true
+  },
+  "1": {
+   "nota": 80.3,
+   "ia": null,
+   "externa": true
+  },
+  "2": {
+   "nota": 83.2,
+   "ia": null,
+   "externa": true
+  },
+  "3": {
+   "nota": 80.7,
+   "ia": null,
+   "externa": true
+  },
+  "5": {
+   "nota": 79.6,
+   "ia": null,
+   "externa": true
+  },
+  "9": {
+   "nota": 79.8,
+   "ia": null,
+   "externa": true
+  },
+  "14": {
+   "nota": 77.7,
+   "ia": null,
+   "externa": true
+  },
+  "25": {
+   "nota": 82.1,
+   "ia": null,
+   "externa": true
+  },
+  "27": {
+   "nota": 80.3,
+   "ia": null,
+   "externa": true
+  }
+ },
+ "reel": {
+  "duracao": 29.55,
+  "resolucao": [
+   1080,
+   1920
+  ],
+  "audio": true,
+  "tamanho_mb": 16.41
+ },
+ "stories": [
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.69
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.75
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.99
+  },
+  {
+   "duracao": 5.0,
+   "resolucao": [
+    1080,
+    1920
+   ],
+   "audio": true,
+   "tamanho_mb": 1.26
+  }
+ ],
+ "arquivos": {
+  "reel": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/reel.mp4",
+  "capa": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/capa.jpg",
+  "stories": [
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/story1.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/story2.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/story3.mp4",
+   "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/story4.mp4"
+  ],
+  "legenda": "/home/runner/work/angelorabelo-site/angelorabelo-site/casa/.rabelo-sync/reels-saida/2027-01-02_AR-0071/legenda.txt"
+ },
+ "problemas": [],
+ "avisos": [
+  "Imóvel só com fotos antigas: 10 foto(s) com faixa verde usadas JÁ CORTADAS (faixa e equipe removidas automaticamente): [29, 0, 1, 2, 3, 5, 9, 14, 25, 27]"
+ ],
+ "aprovado_qc": true
+}
